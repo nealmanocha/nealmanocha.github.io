@@ -135,21 +135,32 @@ const projects = [
 const leadership = [
   {
     title: "President",
-    org: "Undergraduate Operations Management Society",
+    org: "Undergraduate Operations Management Society (UOMS)",
     dates: "Aug 2025 to May 2026",
-    points: [],
+    points: [
+      "Led a student organization focused on operations and supply chain careers, setting the semester agenda and managing an executive board of officers.",
+      "Organized speaker events and info sessions with operations and consulting leaders from companies such as Delta, Home Depot, Deloitte, and Bain & Company.",
+      "Partnered with the Supply Chain and Logistics Organization (SCLO) and the ISyE department to bring a Yellow Belt certification program to members, with 30+ students certified, including myself.",
+      "Built relationships with Atlanta-area companies to create recruiting and networking pipelines for members.",
+    ],
   },
   {
     title: "S2C Pathway Leader",
     org: "Georgia Tech, Second Year to Career Success",
     dates: "Aug 2026 to present",
-    points: [],
+    points: [
+      "Help second-year students turn career interests into concrete plans, mapping out the classes, experiences, and skills that lead to the roles they want.",
+      "Work one-on-one with students to build roadmaps with clear next steps, from finding internships to preparing for recruiting.",
+    ],
   },
   {
     title: "Transfer Student Mentor",
     org: "Georgia Tech, Transfer2Tech Program",
     dates: "Aug 2025 to present",
-    points: ["Mentor two to three transfer students each semester."],
+    points: [
+      "Mentor two to three transfer students each semester as they settle into Georgia Tech.",
+      "Help them find and take advantage of GT opportunities, from student organizations and research to career resources and recruiting.",
+    ],
   },
   {
     title: "Machine Learning Researcher",
