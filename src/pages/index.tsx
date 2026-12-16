@@ -112,9 +112,9 @@ const projects = [
   },
   {
     title: "GT Lineup Lab",
-    status: "Team project, in progress",
+    status: "VIP team project, in progress",
     description:
-      "A basketball analytics platform for Georgia Tech Men's Basketball. It turns ESPN play-by-play into possession-level five-man lineups, separates lineup fit from individual talent with a ridge-regression synergy rating, and tracks how transfers and freshmen adapt.",
+      "A basketball analytics platform built with the Georgia Tech Men's Basketball coaching staff through the Sports Performance Intelligence Platforms VIP. It turns play-by-play into possession-level five-man lineups, separates lineup fit from individual talent with a ridge-regression synergy rating, and tracks how transfers and freshmen adapt.",
     highlight:
       "Also scores lineups that have never played together against an opponent's style, with adjustable weights for coaches.",
     stack: ["Python", "Ridge regression", "SQLite", "FastAPI", "Plotly"],
@@ -188,7 +188,8 @@ const leadership = [
     org: "Neal&Ryan SAT Prep",
     dates: "Aug 2023 to Dec 2023",
     points: [
-      "Co-founded a nonprofit SAT prep program that gives low-income students access to volunteer tutoring.",
+      "Co-founded a nonprofit SAT prep program that gives low-income students access to volunteer tutoring from past high-scoring SAT takers.",
+      "Tutored 10 students in both math sections.",
     ],
   },
   {
