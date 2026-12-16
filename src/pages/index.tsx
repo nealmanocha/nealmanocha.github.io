@@ -9,7 +9,6 @@ import {
   Github,
   Linkedin,
   Mail,
-  Quote,
 } from "lucide-react";
 import { TriangleDownIcon } from "@radix-ui/react-icons";
 import Link from "next/link";
@@ -124,10 +123,10 @@ const projects = [
     title: "Family Reimbursement Tracker",
     status: "In progress",
     description:
-      "A Home Screen web app for my family. My sister and I log purchases our dad agreed to cover, he marks each one paid or declined, and everyone gets notified.",
+      "My dad reimburses my sister and me for purchases we agree on, and tracking them over text was messy. This mobile web app installs on our iPhones: we submit purchases, he marks them paid or declined, and push notifications go both ways.",
     highlight:
-      "Built layer by layer to learn how a real product fits together. The database and FastAPI backend, with login and role checks, are done; the frontend is next.",
-    stack: ["Python", "FastAPI", "Supabase", "Postgres"],
+      "Designed from scratch (user stories, data model, state machine, architecture) and built in layers. Next: AI that reads receipt photos and fills in the request, measured with a small evaluation set, plus plain-English questions about our spending.",
+    stack: ["Python", "FastAPI", "Supabase", "Postgres", "Web Push"],
     href: "https://github.com/nealmanocha/reimbursement-tracker",
   },
 ];
@@ -452,39 +451,31 @@ export default function Home() {
             animate="visible"
             variants={{ visible: { transition: { staggerChildren: 0.12, delayChildren: 0.15 } } }}
           >
-            <motion.div variants={heroItem} className="flex items-center gap-3 text-[11px] uppercase tracking-[0.12em] text-muted-foreground sm:text-xs sm:tracking-[0.2em]">
-              <motion.span
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 0.9, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                className="h-px w-8 origin-left bg-primary"
-              />
-              <span className="sm:hidden">Full-time roles · May 2027 grad</span>
-              <span className="hidden sm:inline">Looking for a full-time role · Graduating May 2027</span>
-            </motion.div>
-            <motion.h1 variants={heroItem}>
-              <span className="text-6xl tracking-tighter text-foreground 2xl:text-8xl">
-                Hi, I&apos;m
-                <br />
-              </span>
-              <span className="clash-grotesk text-gradient text-6xl 2xl:text-8xl">
-                Neal Manocha.
-              </span>
+            <motion.h1
+              variants={heroItem}
+              className="clash-grotesk text-gradient text-6xl font-medium leading-[0.95] tracking-tight sm:text-7xl 2xl:text-9xl"
+            >
+              Neal Manocha
             </motion.h1>
             <motion.p
               variants={heroItem}
-              className="max-w-xl text-lg tracking-tight text-foreground/90 2xl:text-xl"
+              className="max-w-xl pt-2 text-lg tracking-tight text-foreground/90 2xl:text-xl"
             >
-              I turn messy operations problems into systems people actually use.
+              Graduating May 2027 and looking for full-time roles in product,
+              operations, and strategy.
             </motion.p>
-            <motion.p
+            <motion.div
               variants={heroItem}
-              className="max-w-xl tracking-tight text-muted-foreground 2xl:text-lg"
+              className="flex items-center gap-3 text-xs uppercase tracking-[0.18em] text-muted-foreground"
             >
-              Computer Science at Georgia Tech. Interned at
-              SpaceX, Tesla, Emory, and InComm. Looking for full-time product,
-              operations, and strategy roles.
-            </motion.p>
+              <motion.span
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 0.9, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                className="h-px w-8 origin-left bg-primary"
+              />
+              Georgia Tech · B.S. Computer Science
+            </motion.div>
             <motion.span
               variants={heroItem}
               className="flex flex-row flex-wrap items-center gap-1.5 pt-4"
@@ -639,7 +630,7 @@ export default function Home() {
         {/* Recommendation */}
         <section id="recommendation" data-scroll-section>
           <Reveal className="relative my-16 overflow-hidden rounded-2xl border bg-gradient-to-br from-primary/[10%] to-transparent p-8 md:p-14">
-            <Quote className="h-10 w-10 text-primary/70" />
+            <SectionLabel>Recommendation</SectionLabel>
             <blockquote className="mt-6 max-w-4xl space-y-4 text-2xl font-light leading-snug tracking-tight xl:text-3xl">
               {recommendation.quote.map((line) => (
                 <p key={line}>{line}</p>
