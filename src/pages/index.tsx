@@ -4,13 +4,12 @@ import styles from "@/styles/Home.module.css";
 import { Button } from "@/components/ui/button";
 import {
   ArrowUpRight,
-  Award,
   ChevronRight,
   Download,
   Github,
   Linkedin,
   Mail,
-  Users,
+  Quote,
 } from "lucide-react";
 import { TriangleDownIcon } from "@radix-ui/react-icons";
 import Link from "next/link";
@@ -134,12 +133,87 @@ const projects = [
 ];
 
 const leadership = [
-  { title: "Former President", org: "Georgia Tech Operations Management Society", icon: Users },
-  { title: "S2C Pathway Leader", org: "Second Year to Career program", icon: Users },
-  { title: "Transfer Student Mentor", org: "Georgia Tech", icon: Users },
-  { title: "Member", org: "Beta Theta Pi Fraternity", icon: Users },
-  { title: "Lean Six Sigma Yellow Belt", org: "Certification", icon: Award },
+  {
+    title: "President",
+    org: "Undergraduate Operations Management Society",
+    dates: "Aug 2025 to May 2026",
+    points: [],
+  },
+  {
+    title: "S2C Pathway Leader",
+    org: "Georgia Tech, Second Year to Career Success",
+    dates: "Aug 2026 to present",
+    points: [],
+  },
+  {
+    title: "Transfer Student Mentor",
+    org: "Georgia Tech, Transfer2Tech Program",
+    dates: "Aug 2025 to present",
+    points: ["Mentor two to three transfer students each semester."],
+  },
+  {
+    title: "Machine Learning Researcher",
+    org: "Georgia Tech VIP Program",
+    dates: "Aug 2025 to Dec 2026",
+    points: [
+      "Better Place Drones VIP (Fall 2025, Spring 2026): Autonomy and Controls Engineering subteam; competed in the XPRIZE Wildfire Competition.",
+      "Sports Performance Intelligence Platforms VIP (Fall 2026): worked directly with Georgia Tech Men's Basketball coaching staff.",
+    ],
+  },
+  {
+    title: "Software Engineer",
+    org: "HyTech Racing at Georgia Tech",
+    dates: "Aug 2025 to May 2026",
+    points: ["Data Operations and Finance/Outreach subteams."],
+  },
+  {
+    title: "Professional Development Chair",
+    org: "Beta Theta Pi, Gamma Eta Chapter",
+    dates: "Apr 2025 to Apr 2026",
+    points: [
+      "Helped members with resume reviews, interview prep, and job applications, and promoted job opportunities.",
+      "Led one-on-one mentorship sessions to assess career goals and build development plans.",
+    ],
+  },
+  {
+    title: "Technology Chair",
+    org: "Beta Theta Pi, Gamma Eta Chapter",
+    dates: "Jan 2024 to Apr 2024",
+    points: [
+      "Upgraded the fraternity house's ethernet setup, managed the security system, and updated the website.",
+    ],
+  },
+  {
+    title: "Co-Founder and Tutor",
+    org: "Neal&Ryan SAT Prep",
+    dates: "Aug 2023 to Dec 2023",
+    points: [
+      "Co-founded a nonprofit SAT prep program that gives low-income students access to volunteer tutoring.",
+    ],
+  },
+  {
+    title: "Radio Host",
+    org: "WREK Radio 91.1 FM, Georgia Tech Student Radio",
+    dates: "Jan 2025 to May 2025",
+    points: ["Hosted broadcasts on 91.1 FM, handling audio production, live shows, and station operations."],
+  },
+  {
+    title: "Lean Six Sigma Yellow Belt",
+    org: "Certification",
+    dates: "",
+    points: [],
+  },
 ];
+
+const recommendation = {
+  quote: [
+    "Over the course of a few workdays, Neal demonstrated his problem-solving skills by developing a straightforward yet effective solution that resolved the issue.",
+    "I highly recommend Neal for any team. He collaborates effectively, tackles complex problems with a clear vision for solutions, and consistently works with a strong sense of urgency.",
+  ],
+  name: "Bill Butler",
+  role: "Analytics Manager, Tesla (now at Google)",
+  href: "https://www.linkedin.com/in/williamcbutler/",
+};
 
 const skills = [
   {
@@ -542,6 +616,31 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Recommendation */}
+        <section id="recommendation" data-scroll-section>
+          <Reveal className="relative my-16 overflow-hidden rounded-2xl border bg-gradient-to-br from-primary/[10%] to-transparent p-8 md:p-14">
+            <Quote className="h-10 w-10 text-primary/70" />
+            <blockquote className="mt-6 max-w-4xl space-y-4 text-2xl font-light leading-snug tracking-tight xl:text-3xl">
+              {recommendation.quote.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+            </blockquote>
+            <div className="mt-8 flex items-center gap-3">
+              <span className="h-px w-8 bg-primary" />
+              <div>
+                <Link
+                  href={recommendation.href}
+                  target="_blank"
+                  className="font-medium transition hover:text-primary"
+                >
+                  {recommendation.name}
+                </Link>
+                <p className="text-sm text-muted-foreground">{recommendation.role}</p>
+              </div>
+            </div>
+          </Reveal>
+        </section>
+
         {/* Projects */}
         <section id="projects" data-scroll-section>
           <div className="relative isolate -z-10">
@@ -623,16 +722,32 @@ export default function Home() {
               <h2 className="mt-3 text-4xl font-semibold tracking-tighter xl:text-5xl">
                 Outside of work.
               </h2>
+              <p className="mt-2 max-w-2xl text-base tracking-tight text-muted-foreground xl:text-lg">
+                Leading student groups, mentoring other students, and research on
+                campus.
+              </p>
             </Reveal>
-            <div className="mt-10 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="mt-10 grid gap-3 md:grid-cols-2">
               {leadership.map((item, i) => (
-                <Reveal key={item.title} i={i}>
-                  <div className="flex h-full items-start gap-4 rounded-lg border bg-card/60 p-6 transition duration-300 hover:-translate-y-0.5 hover:border-primary/40">
-                    <item.icon className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-                    <div>
-                      <p className="text-lg tracking-tight">{item.title}</p>
-                      <p className="text-sm tracking-tight text-muted-foreground">{item.org}</p>
+                <Reveal key={item.title + item.org} i={i % 2} className="h-full">
+                  <div className="h-full rounded-lg border bg-card/60 p-6 transition duration-300 hover:-translate-y-0.5 hover:border-primary/40">
+                    <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
+                      <p className="clash-grotesk text-xl font-medium tracking-tight">{item.title}</p>
+                      {item.dates && (
+                        <p className="shrink-0 text-xs text-muted-foreground">{item.dates}</p>
+                      )}
                     </div>
+                    <p className="text-sm tracking-tight text-primary">{item.org}</p>
+                    {item.points.length > 0 && (
+                      <ul className="mt-3 space-y-1.5">
+                        {item.points.map((point) => (
+                          <li key={point} className="flex gap-2.5 text-sm tracking-tight text-muted-foreground">
+                            <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary/70" />
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 </Reveal>
               ))}
