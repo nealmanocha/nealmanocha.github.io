@@ -157,11 +157,8 @@ export default function Container(props: ContainerProps) {
             <CrossIcon data-hide={!isOpen} />
           </button>
         </div>
-        <Link href="/">
-          <span className="text-xs font-medium uppercase tracking-[0.3em] text-foreground transition-colors hover:text-primary">
-            Neal Manocha
-          </span>
-        </Link>
+        {/* no logo: empty spacer keeps the menu on the right */}
+        <span aria-hidden="true" />
 
         {/* Desktop menu */}
         <ul className={styles["desktop-nav"]}>

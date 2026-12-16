@@ -40,7 +40,7 @@ const LINKS = {
 const stats = [
   { value: 4, prefix: "", suffix: "", label: "Internships across healthcare, aerospace, EVs, and fintech" },
   { value: 430, prefix: "~$", suffix: "M", label: "Of spend given real-time visibility at Tesla" },
-  { value: 15, prefix: "$", suffix: "M", label: "In cost-saving opportunities identified at Tesla" },
+  { value: 40, prefix: "", suffix: "%", label: "Faster ERP query runtime at SpaceX" },
 ];
 
 const lookingFor = [
@@ -452,13 +452,15 @@ export default function Home() {
             animate="visible"
             variants={{ visible: { transition: { staggerChildren: 0.12, delayChildren: 0.15 } } }}
           >
-            <motion.div variants={heroItem} className="flex items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-muted-foreground sm:text-xs sm:tracking-[0.2em]">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-              </span>
-              <span className="sm:hidden">Open to full-time roles · 2027</span>
-              <span className="hidden sm:inline">Looking for a full-time role · Summer 2027</span>
+            <motion.div variants={heroItem} className="flex items-center gap-3 text-[11px] uppercase tracking-[0.12em] text-muted-foreground sm:text-xs sm:tracking-[0.2em]">
+              <motion.span
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 0.9, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                className="h-px w-8 origin-left bg-primary"
+              />
+              <span className="sm:hidden">Full-time roles · May 2027 grad</span>
+              <span className="hidden sm:inline">Looking for a full-time role · Graduating May 2027</span>
             </motion.div>
             <motion.h1 variants={heroItem}>
               <span className="text-6xl tracking-tighter text-foreground 2xl:text-8xl">
@@ -479,7 +481,7 @@ export default function Home() {
               variants={heroItem}
               className="max-w-xl tracking-tight text-muted-foreground 2xl:text-lg"
             >
-              Computer Science at Georgia Tech, graduating May 2027. Interned at
+              Computer Science at Georgia Tech. Interned at
               SpaceX, Tesla, Emory, and InComm. Looking for full-time product,
               operations, and strategy roles.
             </motion.p>
@@ -523,9 +525,7 @@ export default function Home() {
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background/90 to-transparent p-5 pt-16">
                 <p className="text-sm font-medium">Atlanta, GA</p>
-                <p className="text-xs text-muted-foreground">
-                  Open to Chicago, New York, San Francisco, Seattle
-                </p>
+                <p className="text-xs text-muted-foreground">Open to relocation</p>
               </div>
             </div>
           </motion.div>
@@ -840,7 +840,7 @@ export default function Home() {
             </h2>
             <p className="mt-3 max-w-xl text-base tracking-tight text-muted-foreground xl:text-lg">
               I&apos;m looking for full-time roles starting summer 2027. Based in
-              Atlanta and open to Chicago, New York, San Francisco, and Seattle.
+              Atlanta and open to relocating.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-2">
               <Link href={LINKS.email}>
