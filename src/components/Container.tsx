@@ -5,7 +5,6 @@ import { cn, scrollTo } from "@/lib/utils";
 import { useState, useEffect } from "react";
 import Footer from "@/components/Footer";
 import { useRouter } from "next/router";
-import Preloader from "@/components/Preloader";
 import styles from "@/styles/Container.module.css";
 
 type IconProps = {
@@ -82,7 +81,6 @@ function NavItem(props: NavProps) {
 export default function Container(props: ContainerProps) {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
 
   const { children, ...customMeta } = props;
   const router = useRouter();
@@ -108,20 +106,6 @@ export default function Container(props: ContainerProps) {
     };
   }, []);
 
-  // preloader effect (skipped for people who prefer reduced motion)
-  useEffect(() => {
-    const reduce = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    const t = setTimeout(
-      () => {
-        setIsLoading(false);
-        window.scrollTo(0, 0);
-      },
-      reduce ? 0 : 2200,
-    );
-    return () => clearTimeout(t);
-  }, []);
 
   return (
     <>
@@ -174,8 +158,8 @@ export default function Container(props: ContainerProps) {
           </button>
         </div>
         <Link href="/">
-          <span className="clash-grotesk text-lg font-semibold tracking-tight">
-            neal<span className="text-primary">.</span>
+          <span className="text-xs font-medium uppercase tracking-[0.3em] text-foreground transition-colors hover:text-primary">
+            Neal Manocha
           </span>
         </Link>
 
@@ -251,11 +235,6 @@ export default function Container(props: ContainerProps) {
           }
         `}</style>
       </nav>
-
-      {/* Preloader */}
-      <AnimatePresence mode="wait">
-        {isLoading && <Preloader />}
-      </AnimatePresence>
 
       {/* Main content */}
       <main className={cn("container", props.className)}>{children}</main>

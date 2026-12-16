@@ -281,12 +281,23 @@ const skills = [
 /* ---------------------------------------------------------------- */
 
 const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { opacity: 0, y: 24, filter: "blur(6px)" },
   visible: (i = 0) => ({
     opacity: 1,
     y: 0,
+    filter: "blur(0px)",
     transition: { duration: 0.7, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] },
   }),
+};
+
+const heroItem: Variants = {
+  hidden: { opacity: 0, y: 18, filter: "blur(8px)" },
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] },
+  },
 };
 
 function Reveal({
@@ -429,56 +440,45 @@ export default function Home() {
           data-scroll-section
           className="mt-36 flex w-full flex-col items-center gap-12 xl:mt-0 xl:min-h-screen xl:flex-row xl:justify-between"
         >
-          <div className={styles.intro}>
-            <div
-              data-scroll
-              data-scroll-direction="horizontal"
-              data-scroll-speed=".09"
-              className="flex flex-row items-center space-x-1.5"
+          <motion.div
+            className={styles.intro}
+            initial="hidden"
+            animate="visible"
+            variants={{ visible: { transition: { staggerChildren: 0.12, delayChildren: 0.15 } } }}
+          >
+            <motion.div variants={heroItem} className="flex items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-muted-foreground sm:text-xs sm:tracking-[0.2em]">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+              </span>
+              Looking for a full-time role · Summer 2027
+            </motion.div>
+            <motion.h1 variants={heroItem}>
+              <span className="text-6xl tracking-tighter text-foreground 2xl:text-8xl">
+                Hi, I&apos;m
+                <br />
+              </span>
+              <span className="clash-grotesk text-gradient text-6xl 2xl:text-8xl">
+                Neal Manocha.
+              </span>
+            </motion.h1>
+            <motion.p
+              variants={heroItem}
+              className="max-w-xl text-lg tracking-tight text-foreground/90 2xl:text-xl"
             >
-              <span className={styles.pill}>product</span>
-              <span className={styles.pill}>operations</span>
-              <span className={styles.pill}>strategy</span>
-            </div>
-            <div>
-              <h1
-                data-scroll
-                data-scroll-enable-touch-speed
-                data-scroll-speed=".06"
-                data-scroll-direction="horizontal"
-              >
-                <span className="text-6xl tracking-tighter text-foreground 2xl:text-8xl">
-                  Hi, I&apos;m
-                  <br />
-                </span>
-                <span className="clash-grotesk text-gradient text-6xl 2xl:text-8xl">
-                  Neal Manocha.
-                </span>
-              </h1>
-              <p
-                data-scroll
-                data-scroll-enable-touch-speed
-                data-scroll-speed=".06"
-                className="mt-3 max-w-xl text-lg tracking-tight text-foreground/90 2xl:text-xl"
-              >
-                I turn messy operations problems into systems people actually use.
-              </p>
-              <p
-                data-scroll
-                data-scroll-enable-touch-speed
-                data-scroll-speed=".06"
-                className="mt-2 max-w-xl tracking-tight text-muted-foreground 2xl:text-lg"
-              >
-                Computer Science at Georgia Tech, graduating May 2027. Interned at
-                SpaceX, Tesla, Emory, and InComm. Looking for full-time product,
-                operations, and strategy roles starting summer 2027.
-              </p>
-            </div>
-            <span
-              data-scroll
-              data-scroll-enable-touch-speed
-              data-scroll-speed=".06"
-              className="flex flex-row flex-wrap items-center gap-1.5 pt-6"
+              I turn messy operations problems into systems people actually use.
+            </motion.p>
+            <motion.p
+              variants={heroItem}
+              className="max-w-xl tracking-tight text-muted-foreground 2xl:text-lg"
+            >
+              Computer Science at Georgia Tech, graduating May 2027. Interned at
+              SpaceX, Tesla, Emory, and InComm. Looking for full-time product,
+              operations, and strategy roles.
+            </motion.p>
+            <motion.span
+              variants={heroItem}
+              className="flex flex-row flex-wrap items-center gap-1.5 pt-4"
             >
               <Link href={LINKS.email}>
                 <Button>
@@ -490,17 +490,17 @@ export default function Home() {
                   Resume <Download className="ml-2 h-4 w-4" />
                 </Button>
               </Link>
-            </span>
+            </motion.span>
 
             <div className={cn(styles.scroll, isScrolled && styles["scroll--hidden"])}>
               Scroll to discover <TriangleDownIcon className="mt-1 animate-bounce" />
             </div>
-          </div>
+          </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 1, delay: 2.3, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, scale: 0.96, y: 20, filter: "blur(10px)" }}
+            animate={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ duration: 1.1, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
             data-scroll
             data-scroll-speed="-.01"
             className="w-full max-w-[340px] xl:mr-10 xl:max-w-[400px]"
