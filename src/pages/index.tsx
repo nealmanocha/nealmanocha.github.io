@@ -39,7 +39,7 @@ const LINKS = {
 };
 
 const stats = [
-  { value: 4, prefix: "", suffix: "", label: "Internships across healthcare, aerospace, EVs, and payments" },
+  { value: 4, prefix: "", suffix: "", label: "Internships across healthcare, aerospace, EVs, and fintech" },
   { value: 430, prefix: "~$", suffix: "M", label: "Of spend given real-time visibility at Tesla" },
   { value: 15, prefix: "$", suffix: "M", label: "In cost-saving opportunities identified at Tesla" },
 ];

@@ -5,12 +5,11 @@
 @tailwind utilities;
 
 /*
-  Color palettes. "espresso" is the default.
+  Color palettes. "terracotta" is the default.
   To change the site's colors, edit the values in the palette you are using.
   Values are HSL: hue saturation lightness.
 */
 @layer base {
-  :root,
   html[data-palette="espresso"] {
     --background: 24 28% 7%;
     --foreground: 35 52% 90%;
@@ -48,7 +47,11 @@
     color-scheme: dark;
   }
 
+  :root,
   html[data-palette="terracotta"] {
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 34 44% 89%;
+    --radius: 0.5rem;
     --background: 20 21% 8%;
     --foreground: 34 44% 89%;
     --card: 20 20% 11%;

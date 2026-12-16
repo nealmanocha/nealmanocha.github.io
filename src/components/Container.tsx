@@ -5,7 +5,6 @@ import { cn, scrollTo } from "@/lib/utils";
 import { useState, useEffect } from "react";
 import Footer from "@/components/Footer";
 import { useRouter } from "next/router";
-import PaletteSwitcher from "@/components/PaletteSwitcher";
 import Preloader from "@/components/Preloader";
 import styles from "@/styles/Container.module.css";
 
@@ -129,7 +128,7 @@ export default function Container(props: ContainerProps) {
       <Head>
         <title>{meta.title}</title>
         <meta name="robots" content="follow, index" />
-        <meta name="theme-color" content="#17110d" />
+        <meta name="theme-color" content="#1a1411" />
         <meta content={meta.description} name="description" />
         <meta
           property="og:url"
@@ -261,7 +260,6 @@ export default function Container(props: ContainerProps) {
       {/* Main content */}
       <main className={cn("container", props.className)}>{children}</main>
       <Footer />
-      <PaletteSwitcher />
     </>
   );
 }
