@@ -39,7 +39,7 @@ const LINKS = {
 const stats = [
   { value: 4, prefix: "", suffix: "", label: "Internships across healthcare, aerospace, EVs, and fintech" },
   { value: 430, prefix: "~$", suffix: "M", label: "Of spend given real-time visibility at Tesla" },
-  { value: 40, prefix: "", suffix: "%", label: "Faster ERP query runtime at SpaceX" },
+  { value: 60, prefix: "", suffix: "%", label: "Less manual reconciliation time at Emory" },
 ];
 
 const lookingFor = [
@@ -531,11 +531,8 @@ export default function Home() {
               <h2 className="pt-4 text-3xl font-light leading-normal tracking-tighter text-foreground xl:text-[40px]">
                 I sit between computer science and industrial engineering. I&apos;m
                 technical enough to build the pipelines, models, and automations,
-                but what I enjoy most is the{" "}
-                <span className="text-gradient font-normal">
-                  operations, process, product, and strategy
-                </span>{" "}
-                work around them. I like small teams and cross-functional problems,
+                but what I enjoy most is the operations, process, product, and
+                strategy work around them. I like small teams and cross-functional problems,
                 especially in fintech and payments, hardware and manufacturing,
                 infrastructure, and AI.
               </h2>
@@ -577,14 +574,9 @@ export default function Home() {
         <section id="experience" data-scroll-section>
           <div className="my-32">
             <Reveal>
-              <SectionLabel>Experience</SectionLabel>
-              <h2 className="mt-3 text-4xl font-semibold tracking-tighter xl:text-6xl">
-                Four internships, one thread.
+              <h2 className="text-4xl font-semibold tracking-tighter xl:text-6xl">
+                Experience
               </h2>
-              <p className="mt-2 max-w-2xl text-base tracking-tight text-muted-foreground xl:text-lg">
-                Each one came down to the same job: figure out what people need,
-                then build the data, tools, and process changes that get them there.
-              </p>
             </Reveal>
 
             <div ref={timelineRef} className="relative mt-16 pl-8 md:pl-12">
@@ -670,14 +662,9 @@ export default function Home() {
           </div>
           <div className="my-32">
             <Reveal>
-              <SectionLabel>Projects</SectionLabel>
-              <h2 className="mt-3 text-4xl font-semibold tracking-tighter xl:text-6xl">
-                Things I&apos;m building.
+              <h2 className="text-4xl font-semibold tracking-tighter xl:text-6xl">
+                Projects
               </h2>
-              <p className="mt-2 max-w-2xl text-base tracking-tight text-muted-foreground xl:text-lg">
-                Side projects where I pick a real question, build the system to
-                answer it, and write down the tradeoffs.
-              </p>
             </Reveal>
 
             <div className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -729,14 +716,9 @@ export default function Home() {
         <section id="leadership" data-scroll-section>
           <div className="my-24">
             <Reveal>
-              <SectionLabel>Leadership and campus</SectionLabel>
-              <h2 className="mt-3 text-4xl font-semibold tracking-tighter xl:text-5xl">
-                Outside of work.
+              <h2 className="text-4xl font-semibold tracking-tighter xl:text-6xl">
+                Leadership and campus
               </h2>
-              <p className="mt-2 max-w-2xl text-base tracking-tight text-muted-foreground xl:text-lg">
-                Leading student groups, mentoring other students, and research on
-                campus.
-              </p>
             </Reveal>
             <div className="mt-10 grid gap-3 md:grid-cols-2">
               {leadership.map((item, i) => (
@@ -770,9 +752,8 @@ export default function Home() {
         <section id="skills" data-scroll-section>
           <div className="my-32">
             <Reveal>
-              <SectionLabel>Skills</SectionLabel>
-              <h2 className="mt-3 text-4xl font-semibold tracking-tighter xl:text-5xl">
-                What I work with.
+              <h2 className="text-4xl font-semibold tracking-tighter xl:text-6xl">
+                Skills
               </h2>
             </Reveal>
             <div className="mt-14 grid gap-12 md:grid-cols-2 xl:grid-cols-4 xl:gap-8">
@@ -783,8 +764,7 @@ export default function Home() {
                   whileInView="visible"
                   viewport={{ once: true, margin: "-80px" }}
                   variants={{ visible: { transition: { staggerChildren: 0.04, delayChildren: gi * 0.12 } } }}
-                  className="relative pl-6 xl:[margin-top:var(--offset)]"
-                  style={{ "--offset": `${gi * 3}rem` } as React.CSSProperties}
+                  className="relative pl-6"
                 >
                   {/* vertical line that draws down */}
                   <motion.span
@@ -827,7 +807,7 @@ export default function Home() {
         <section id="contact" data-scroll-section className="my-48">
           <Reveal className="flex flex-col items-center justify-center rounded-2xl border bg-gradient-to-br from-primary/[8%] to-transparent px-8 py-16 text-center xl:py-24">
             <h2 className="text-4xl font-medium tracking-tighter xl:text-6xl">
-              Let&apos;s <span className="text-gradient clash-grotesk">talk.</span>
+              Let&apos;s talk.
             </h2>
             <p className="mt-3 max-w-xl text-base tracking-tight text-muted-foreground xl:text-lg">
               I&apos;m looking for full-time roles starting summer 2027. Based in
