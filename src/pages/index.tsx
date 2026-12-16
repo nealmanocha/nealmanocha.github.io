@@ -438,8 +438,14 @@ export default function Home() {
         <section
           id="home"
           data-scroll-section
-          className="mt-36 flex w-full flex-col items-center gap-12 xl:mt-0 xl:min-h-screen xl:flex-row xl:justify-between"
+          className="flex w-full items-center pb-8 pt-24 xl:min-h-screen xl:pt-28"
         >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+            className="relative flex w-full flex-col items-center gap-12 rounded-[2rem] border border-foreground/10 bg-card/30 p-6 pb-10 shadow-2xl shadow-black/30 backdrop-blur-xl sm:p-10 xl:flex-row xl:justify-between xl:p-14 xl:pb-20"
+          >
           <motion.div
             className={styles.intro}
             initial="hidden"
@@ -451,7 +457,8 @@ export default function Home() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
               </span>
-              Looking for a full-time role · Summer 2027
+              <span className="sm:hidden">Open to full-time roles · 2027</span>
+              <span className="hidden sm:inline">Looking for a full-time role · Summer 2027</span>
             </motion.div>
             <motion.h1 variants={heroItem}>
               <span className="text-6xl tracking-tighter text-foreground 2xl:text-8xl">
@@ -503,7 +510,7 @@ export default function Home() {
             transition={{ duration: 1.1, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
             data-scroll
             data-scroll-speed="-.01"
-            className="w-full max-w-[340px] xl:mr-10 xl:max-w-[400px]"
+            className="w-full max-w-[340px] xl:max-w-[380px]"
           >
             <div data-tilt className={styles.photo}>
               <Image
@@ -521,6 +528,7 @@ export default function Home() {
                 </p>
               </div>
             </div>
+          </motion.div>
           </motion.div>
         </section>
 
@@ -776,31 +784,49 @@ export default function Home() {
                 What I work with.
               </h2>
             </Reveal>
-            <div className="mt-10 grid gap-10 md:grid-cols-2">
+            <div className="mt-14 grid gap-12 md:grid-cols-2 xl:grid-cols-4 xl:gap-8">
               {skills.map((group, gi) => (
-                <Reveal key={group.group} i={gi}>
-                  <p className="clash-grotesk text-xl font-medium tracking-tight">{group.group}</p>
-                  <motion.ul
-                    className="mt-4 flex flex-wrap gap-2"
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, margin: "-60px" }}
-                    variants={{ visible: { transition: { staggerChildren: 0.035 } } }}
+                <motion.div
+                  key={group.group}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, margin: "-80px" }}
+                  variants={{ visible: { transition: { staggerChildren: 0.04, delayChildren: gi * 0.12 } } }}
+                  className="relative pl-6 xl:[margin-top:var(--offset)]"
+                  style={{ "--offset": `${gi * 3}rem` } as React.CSSProperties}
+                >
+                  {/* vertical line that draws down */}
+                  <motion.span
+                    variants={{
+                      hidden: { scaleY: 0 },
+                      visible: { scaleY: 1, transition: { duration: 1.1, ease: [0.22, 1, 0.36, 1] } },
+                    }}
+                    className="absolute left-0 top-0 h-full w-px origin-top bg-gradient-to-b from-primary via-primary/40 to-transparent"
+                  />
+                  <motion.p variants={fadeUp} className="text-xs tabular-nums text-primary">
+                    {String(gi + 1).padStart(2, "0")}
+                  </motion.p>
+                  <motion.p
+                    variants={fadeUp}
+                    className="mt-1 text-sm font-medium uppercase tracking-[0.18em] text-foreground"
                   >
-                    {group.items.map((s) => (
+                    {group.group}
+                  </motion.p>
+                  <ul className="mt-5 space-y-2">
+                    {group.items.map((item) => (
                       <motion.li
-                        key={s}
+                        key={item}
                         variants={{
-                          hidden: { opacity: 0, y: 8 },
-                          visible: { opacity: 1, y: 0 },
+                          hidden: { opacity: 0, x: -6, filter: "blur(4px)" },
+                          visible: { opacity: 1, x: 0, filter: "blur(0px)" },
                         }}
-                        className="rounded-full border bg-background px-3 py-1.5 text-sm transition duration-300 hover:-translate-y-0.5 hover:border-primary/50 hover:text-primary"
+                        className="text-sm tracking-tight text-muted-foreground transition-colors duration-300 hover:text-foreground"
                       >
-                        {s}
+                        {item}
                       </motion.li>
                     ))}
-                  </motion.ul>
-                </Reveal>
+                  </ul>
+                </motion.div>
               ))}
             </div>
           </div>
