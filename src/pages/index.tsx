@@ -718,7 +718,7 @@ export default function Home() {
           <div className="my-24">
             <Reveal>
               <h2 className="text-4xl font-semibold tracking-tighter xl:text-6xl">
-                Leadership and campus
+                Leadership and Campus
               </h2>
             </Reveal>
             <div className="mt-10 grid gap-3 md:grid-cols-2">
