@@ -468,9 +468,15 @@ export default function Home() {
               </Link>
             </motion.span>
 
-            <div className={cn(styles.scroll, isScrolled && styles["scroll--hidden"])}>
-              Scroll to discover <TriangleDownIcon className="mt-1 animate-bounce" />
-            </div>
+            <a
+              href="#about"
+              aria-label="Scroll down"
+              className={cn(styles.scroll, isScrolled && styles["scroll--hidden"])}
+            >
+              <span className="flex h-14 w-14 items-center justify-center rounded-full border border-muted-foreground/70 transition-colors duration-300 hover:border-foreground hover:text-foreground">
+                <TriangleDownIcon className="h-9 w-9 translate-y-1 animate-bounce" />
+              </span>
+            </a>
           </motion.div>
 
           <motion.div

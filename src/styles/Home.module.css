@@ -11,7 +11,7 @@
 
 /* scroll down */
 .scroll {
-  @apply absolute bottom-6 left-1/2 mb-8 hidden -translate-x-1/2 transform-gpu flex-col items-center text-sm tracking-tight text-muted-foreground transition duration-300 xl:flex;
+  @apply absolute bottom-5 left-1/2 hidden -translate-x-1/2 transform-gpu flex-col items-center text-muted-foreground transition duration-300 xl:flex;
 }
 .scroll--hidden {
   @apply opacity-0 transition duration-300;
