@@ -39,15 +39,21 @@ const LINKS = {
 const stats = [
   { value: 4, prefix: "", suffix: "", label: "Internships across healthcare, aerospace, EVs, and fintech" },
   { value: 430, prefix: "~$", suffix: "M", label: "Of spend given real-time visibility at Tesla" },
-  { value: 60, prefix: "", suffix: "%", label: "Less manual reconciliation time at Emory" },
 ];
 
 const lookingFor = [
-  "Product management (APM and rotational PM programs)",
+  "Product/Project Manager",
+  "APM and rotational PM programs",
+  "Business Analyst",
   "Business operations and strategy",
+  "Associate Consultant",
+  "Operations Engineer/Manager",
+  "Process Engineer",
+  "Systems Engineer",
+  "Supply Chain Manager",
   "Supply chain and operations leadership programs",
+  "Quantitative Analyst",
   "AI-enabled operations and transformation",
-  "Consulting",
 ];
 
 const experience = [
@@ -174,7 +180,10 @@ const leadership = [
     title: "Software Engineer",
     org: "HyTech Racing at Georgia Tech",
     dates: "Aug 2025 to May 2026",
-    points: ["Data Operations and Finance/Outreach subteams."],
+    points: [
+      "Worked on the Data Operations subteam for Georgia Tech's Formula SAE team.",
+      "Also contributed to the Finance/Outreach subteam.",
+    ],
   },
   {
     title: "Professional Development Chair",
@@ -190,7 +199,9 @@ const leadership = [
     org: "Beta Theta Pi, Gamma Eta Chapter",
     dates: "Jan 2024 to Apr 2024",
     points: [
-      "Upgraded the fraternity house's ethernet setup, managed the security system, and updated the website.",
+      "Upgraded the fraternity house's ethernet setup.",
+      "Managed the house's security system.",
+      "Updated and maintained the chapter website.",
     ],
   },
   {
@@ -206,7 +217,11 @@ const leadership = [
     title: "Radio Host",
     org: "WREK Radio 91.1 FM, Georgia Tech Student Radio",
     dates: "Jan 2025 to May 2025",
-    points: ["Hosted broadcasts on 91.1 FM, handling audio production, live shows, and station operations."],
+    points: [
+      "Hosted live radio broadcasts on WREK 91.1 FM.",
+      "Handled audio production for each show.",
+      "Helped with day-to-day station operations.",
+    ],
   },
   {
     title: "Lean Six Sigma Yellow Belt",
