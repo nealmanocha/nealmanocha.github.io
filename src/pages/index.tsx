@@ -64,7 +64,7 @@ const experience = [
   },
   {
     company: "SpaceX",
-    role: "Systems Engineering and Analytics Intern",
+    role: "Systems Engineering Intern",
     location: "Hawthorne, CA",
     dates: "May 2025 to Aug 2025",
     points: [
@@ -75,7 +75,7 @@ const experience = [
   },
   {
     company: "Tesla",
-    role: "Global Supply Chain Strategy and Analytics Intern",
+    role: "Global Supply Chain Analyst Intern",
     location: "Austin, TX",
     dates: "Aug 2024 to Dec 2024",
     points: [
