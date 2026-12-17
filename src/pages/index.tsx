@@ -16,9 +16,7 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 import VanillaTilt from "vanilla-tilt";
 import {
-  animate,
   motion,
-  useInView,
   useScroll,
   useSpring,
   type Variants,
@@ -35,11 +33,6 @@ const LINKS = {
   github: "https://github.com/nealmanocha",
   resume: "/Neal_Manocha_Resume.pdf",
 };
-
-const stats = [
-  { value: 4, prefix: "", suffix: "", label: "Internships across healthcare, aerospace, EVs, and fintech" },
-  { value: 430, prefix: "~$", suffix: "M", label: "Of spend given real-time visibility at Tesla" },
-];
 
 const lookingFor = [
   "Product/Project Manager",
@@ -337,38 +330,6 @@ function Reveal({
   );
 }
 
-function CountUp({
-  value,
-  prefix,
-  suffix,
-}: {
-  value: number;
-  prefix: string;
-  suffix: string;
-}) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
-  const [display, setDisplay] = useState(0);
-
-  useEffect(() => {
-    if (!inView) return;
-    const controls = animate(0, value, {
-      duration: 1.6,
-      ease: [0.22, 1, 0.36, 1],
-      onUpdate: (v) => setDisplay(Math.round(v)),
-    });
-    return () => controls.stop();
-  }, [inView, value]);
-
-  return (
-    <span ref={ref}>
-      {prefix}
-      {display}
-      {suffix}
-    </span>
-  );
-}
-
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
     <span className="text-gradient clash-grotesk text-sm font-semibold uppercase tracking-[0.2em]">
@@ -552,18 +513,6 @@ export default function Home() {
                 infrastructure, and AI.
               </h2>
             </Reveal>
-            <div className="grid max-w-3xl grid-cols-1 gap-8 sm:grid-cols-2">
-              {stats.map((stat, i) => (
-                <Reveal key={stat.label} i={i} className="flex flex-col items-start">
-                  <span className="clash-grotesk text-gradient text-5xl font-semibold tracking-tight xl:text-6xl">
-                    <CountUp value={stat.value} prefix={stat.prefix} suffix={stat.suffix} />
-                  </span>
-                  <span className="mt-1 max-w-[16rem] tracking-tight text-muted-foreground xl:text-lg">
-                    {stat.label}
-                  </span>
-                </Reveal>
-              ))}
-            </div>
             <Reveal className="rounded-lg border bg-card/60 p-6 xl:p-8">
               <p className="text-sm font-medium uppercase tracking-[0.15em] text-primary">
                 What I&apos;m looking for
