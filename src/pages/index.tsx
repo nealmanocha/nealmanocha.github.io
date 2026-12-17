@@ -744,12 +744,9 @@ export default function Home() {
                     }}
                     className="absolute left-0 top-0 h-full w-px origin-top bg-gradient-to-b from-primary via-primary/40 to-transparent"
                   />
-                  <motion.p variants={fadeUp} className="text-xs tabular-nums text-primary">
-                    {String(gi + 1).padStart(2, "0")}
-                  </motion.p>
                   <motion.p
                     variants={fadeUp}
-                    className="mt-1 text-sm font-medium uppercase tracking-[0.18em] text-foreground"
+                    className="text-sm font-medium uppercase tracking-[0.18em] text-foreground"
                   >
                     {group.group}
                   </motion.p>
