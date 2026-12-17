@@ -344,6 +344,33 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 
 export default function Home() {
   const refScrollContainer = useRef(null);
+  const locoRef = useRef<{
+    scrollTo: (target: string | HTMLElement, options?: Record<string, unknown>) => void;
+  } | null>(null);
+
+  // slow, eased glide down to the About section
+  const easeInOutCubic = (t: number) =>
+    t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+  function glideTo(id: string) {
+    const target = document.getElementById(id);
+    if (!target) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const duration = reduce ? 0 : 1.8;
+    if (locoRef.current) {
+      locoRef.current.scrollTo(target, { duration, easing: easeInOutCubic, offset: -40 });
+      return;
+    }
+    const start = window.scrollY;
+    const end = target.getBoundingClientRect().top + window.scrollY - 40;
+    const t0 = performance.now();
+    const step = (now: number) => {
+      const p = duration ? Math.min((now - t0) / (duration * 1000), 1) : 1;
+      window.scrollTo(0, start + (end - start) * easeInOutCubic(p));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
   const timelineRef = useRef<HTMLDivElement>(null);
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
 
@@ -362,7 +389,7 @@ export default function Home() {
 
     async function getLocomotive() {
       const Locomotive = (await import("locomotive-scroll")).default;
-      new Locomotive({
+      locoRef.current = new Locomotive({
         el: refScrollContainer.current ?? new HTMLElement(),
         smooth: true,
       });
@@ -471,6 +498,10 @@ export default function Home() {
             <a
               href="#about"
               aria-label="Scroll down"
+              onClick={(e) => {
+                e.preventDefault();
+                glideTo("about");
+              }}
               className={cn(styles.scroll, isScrolled && styles["scroll--hidden"])}
             >
               <span className="flex h-14 w-14 items-center justify-center rounded-full border border-muted-foreground/70 transition-colors duration-300 hover:border-foreground hover:text-foreground">
