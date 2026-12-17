@@ -552,7 +552,7 @@ export default function Home() {
                 infrastructure, and AI.
               </h2>
             </Reveal>
-            <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
+            <div className="grid max-w-3xl grid-cols-1 gap-8 sm:grid-cols-2">
               {stats.map((stat, i) => (
                 <Reveal key={stat.label} i={i} className="flex flex-col items-start">
                   <span className="clash-grotesk text-gradient text-5xl font-semibold tracking-tight xl:text-6xl">
