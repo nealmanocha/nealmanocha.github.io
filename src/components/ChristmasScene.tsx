@@ -111,6 +111,7 @@ const LETTERS: Record<string, string[]> = {
   M: ["X...X", "XX.XX", "X.X.X", "X...X", "X...X", "X...X", "X...X"],
 };
 // Hillside sign text; leave empty for no sign.
+// eslint-disable-next-line @typescript-eslint/no-inferrable-types
 const SIGN_TEXT: string = "";
 
 // 4x4 ordered dithering
