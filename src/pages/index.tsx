@@ -492,7 +492,7 @@ export default function Home() {
             <motion.div
               variants={heroItem}
               className={cn(
-                "flex items-center gap-3 text-xs uppercase tracking-[0.18em]",
+                "flex items-center gap-3 text-xs uppercase tracking-[0.08em] sm:tracking-[0.18em]",
                 CHRISTMAS ? "pixel-sig font-semibold text-foreground" : "text-muted-foreground",
               )}
             >
@@ -529,7 +529,7 @@ export default function Home() {
               }}
               className={cn(styles.scroll, isScrolled && styles["scroll--hidden"])}
             >
-              <span className="flex h-14 w-14 items-center justify-center rounded-full border border-muted-foreground/70 transition-colors duration-300 hover:border-foreground hover:text-foreground">
+              <span className="scroll-cue flex h-14 w-14 items-center justify-center rounded-full border border-muted-foreground/70 transition-colors duration-300 hover:border-foreground hover:text-foreground">
                 <TriangleDownIcon className="h-9 w-9 translate-y-1 animate-bounce" />
               </span>
             </a>

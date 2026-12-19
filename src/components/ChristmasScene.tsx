@@ -105,6 +105,13 @@ const SPRITE_COLORS: Record<string, RGB> = {
   N: C.deerDark,
 };
 
+// 5x7 block letters for the hillside sign
+const LETTERS: Record<string, string[]> = {
+  N: ["X...X", "XX..X", "X.X.X", "X..XX", "X...X", "X...X", "X...X"],
+  M: ["X...X", "XX.XX", "X.X.X", "X...X", "X...X", "X...X", "X...X"],
+};
+const SIGN_TEXT = "NM";
+
 // 4x4 ordered dithering
 const BAYER = [
   [0, 8, 2, 10],
@@ -151,6 +158,7 @@ export default function ChristmasScene({ className }: { className?: string }) {
       treeBase = 0;
     let cabin = { x: 0, y: 0, w: 0, h: 0 };
     const smoke: { x: number; y: number; life: number }[] = [];
+    let signBulbs: { x: number; y: number; c: RGB; p: number }[] = [];
 
     const px = (c: CanvasRenderingContext2D, x: number, y: number, col: RGB, w = 1, h = 1) => {
       c.fillStyle = col;
@@ -219,12 +227,14 @@ export default function ChristmasScene({ className }: { className?: string }) {
 
       // far mountains
       const farBase = H * 0.58;
+      const farTop: number[] = [];
       for (let x = 0; x < W; x++) {
         const h =
           Math.sin(x * 0.045 + 1.3) * H * 0.07 +
           Math.sin(x * 0.11 + 0.4) * H * 0.035 +
           Math.sin(x * 0.019) * H * 0.06;
         const top = Math.round(farBase - H * 0.1 - h);
+        farTop[x] = top;
         for (let y = top; y < H; y++) {
           const snowLine = top + 3 + Math.round(Math.sin(x * 0.7) * 1.5);
           const col = y < snowLine && top < farBase - H * 0.1 ? C.mtnFarSnow : C.mtnFar;
@@ -234,16 +244,64 @@ export default function ChristmasScene({ className }: { className?: string }) {
       }
       // near mountains
       const nearBase = H * 0.7;
+      const nearTop: number[] = [];
       for (let x = 0; x < W; x++) {
         const h =
           Math.sin(x * 0.03 + 2.1) * H * 0.06 +
           Math.sin(x * 0.083 + 1.7) * H * 0.03 +
           Math.abs(Math.sin(x * 0.012 + 0.6)) * H * 0.08;
         const top = Math.round(nearBase - H * 0.06 - h);
+        nearTop[x] = top;
         for (let y = top; y < H; y++) {
           const col = y < top + 2 ? C.mtnNearSnow : C.mtnNear;
           px(sctx, x, y, col);
         }
+      }
+
+      // hillside sign letters, wrapped in lights
+      signBulbs = [];
+      {
+        const sc = W < 160 ? 2 : 3;
+        const lw = 5 * sc,
+          lh = 7 * sc,
+          gap = 3 * sc;
+        const total = SIGN_TEXT.length * lw + (SIGN_TEXT.length - 1) * gap;
+        // center the sign under the tallest far peak in the middle of the scene
+        let peakX = Math.round(W * 0.5);
+        for (let x = Math.round(W * 0.32); x < Math.round(W * 0.68); x++)
+          if ((farTop[x] ?? H) < (farTop[peakX] ?? H)) peakX = x;
+        const centerX = W < 160 ? Math.round(W * 0.58) : peakX;
+        const bestX = Math.max(1, Math.min(W - total - 1, centerX - Math.round(total / 2)));
+        // one shared baseline so the letters sit level, just under the ridge
+        let ridge = -Infinity;
+        for (let k = 0; k < total; k++) ridge = Math.max(ridge, farTop[bestX + k] ?? 0);
+        const signY = W < 160 ? Math.round(Math.max(ridge + 5, H * 0.6)) : ridge + 5;
+        const bulbCols = [C.red, C.green, C.gold, C.blue];
+        let n = 0;
+        SIGN_TEXT.split("").forEach((ch, li) => {
+          const rows = LETTERS[ch];
+          if (!rows) return;
+          const lx = bestX + li * (lw + gap);
+          // each letter sits just under the ridge line above it
+          const ly = signY;
+          const filled = (cx: number, cy: number) =>
+            cx >= 0 && cy >= 0 && cx < lw && cy < lh && rows[Math.floor(cy / sc)]![Math.floor(cx / sc)] === "X";
+          for (let cy = 0; cy < lh; cy++)
+            for (let cx = 0; cx < lw; cx++) {
+              if (!filled(cx, cy)) continue;
+              px(sctx, lx + cx, ly + cy, cy % 4 === 3 ? "#d9cfb4" : "#f6efd9");
+              // a light on every other edge cell
+              const edge =
+                !filled(cx - 1, cy) || !filled(cx + 1, cy) || !filled(cx, cy - 1) || !filled(cx, cy + 1);
+              if (edge && (cx + cy) % 2 === 0) {
+                signBulbs.push({ x: lx + cx, y: ly + cy, c: bulbCols[n % bulbCols.length]!, p: n * 0.9 });
+                n++;
+              }
+            }
+          // little support posts under each letter
+          px(sctx, lx + 1, ly + lh, C.wallDark, 1, 2);
+          px(sctx, lx + lw - 2, ly + lh, C.wallDark, 1, 2);
+        });
       }
 
       // snowy ground
@@ -411,6 +469,17 @@ export default function ChristmasScene({ className }: { className?: string }) {
       }
 
       lights(t);
+
+      // lights wrapped around the hillside letters, chasing
+      for (const b of signBulbs) {
+        const on = Math.sin(t * 3 - b.p * 0.6) > -0.2;
+        if (on) {
+          wctx.globalAlpha = 0.28;
+          px(wctx, b.x - 1, b.y - 1, b.c, 3, 3);
+          wctx.globalAlpha = 1;
+          px(wctx, b.x, b.y, b.c);
+        }
+      }
 
       // tree ornaments + star
       for (const o of ornaments) if (Math.sin(t * 2.4 + o.p) > -0.2) px(wctx, o.x, o.y, o.c);

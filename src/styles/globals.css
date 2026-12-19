@@ -264,3 +264,23 @@
       0 0 10px #050820;
   }
 }
+
+/* Christmas: stronger scroll arrow over the snow */
+@layer base {
+  html[data-palette="christmas"] .scroll-cue {
+    border: 3px solid hsl(var(--foreground));
+    color: hsl(var(--foreground));
+    background: rgba(8, 12, 40, 0.75);
+    box-shadow: 4px 4px 0 0 hsl(var(--primary));
+  }
+  html[data-palette="christmas"] .scroll-cue:hover {
+    border-color: #f5c542;
+    color: #f5c542;
+  }
+}
+@layer base {
+  html[data-palette="christmas"] .scroll-cue svg {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+}
