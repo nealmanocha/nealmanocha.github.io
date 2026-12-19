@@ -110,7 +110,8 @@ const LETTERS: Record<string, string[]> = {
   N: ["X...X", "XX..X", "X.X.X", "X..XX", "X...X", "X...X", "X...X"],
   M: ["X...X", "XX.XX", "X.X.X", "X...X", "X...X", "X...X", "X...X"],
 };
-const SIGN_TEXT = "NM";
+// Hillside sign text; leave empty for no sign.
+const SIGN_TEXT: string = "";
 
 // 4x4 ordered dithering
 const BAYER = [
@@ -260,7 +261,7 @@ export default function ChristmasScene({ className }: { className?: string }) {
 
       // hillside sign letters, wrapped in lights
       signBulbs = [];
-      {
+      if (SIGN_TEXT) {
         const sc = W < 160 ? 2 : 3;
         const lw = 5 * sc,
           lh = 7 * sc,
