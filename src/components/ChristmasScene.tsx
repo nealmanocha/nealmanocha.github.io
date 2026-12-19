@@ -1,0 +1,523 @@
+import { useEffect, useRef } from "react";
+
+/*
+  A pixel-art winter night drawn on a low-resolution grid, then shown as a
+  field of round "LED" dots: mountains, pine trees, a cabin, a decorated tree,
+  a train crossing the valley, Santa's sleigh passing the moon, string lights
+  and falling snow.
+*/
+
+type RGB = string;
+
+const C = {
+  skyTop: "#0f1a5c",
+  skyMid: "#1a2c9e",
+  skyLow: "#2840c8",
+  mtnFar: "#4258d4",
+  mtnFarSnow: "#dbe3ff",
+  mtnNear: "#24369c",
+  mtnNearSnow: "#aebdf5",
+  snow: "#bfcbf4",
+  snowShade: "#93a4e2",
+  pineDark: "#0f4a2a",
+  pine: "#1b7a40",
+  pineLight: "#2fa257",
+  trunk: "#5a3418",
+  wall: "#7a4220",
+  wallDark: "#5c2f15",
+  window: "#ffd166",
+  red: "#e0392f",
+  redDark: "#a8221b",
+  gold: "#f5c542",
+  green: "#22a650",
+  white: "#ffffff",
+  black: "#141414",
+  rail: "#8b95c9",
+  tie: "#5b3a22",
+  moon: "#f6f2d6",
+  moonShade: "#d9d3ad",
+  skin: "#f2c6a0",
+  deer: "#8a5a2b",
+  deerDark: "#5e3b1a",
+  smoke: "#d7def8",
+  blue: "#5aa9ff",
+};
+
+// sprites: each character maps to a color; "." is transparent
+const SANTA = [
+  "........RRW...",
+  ".......RRRR...",
+  ".......SSS....",
+  ".......WWWR...",
+  "..G...RRRRRRG.",
+  ".GRRRRRRRRRRR.",
+  "..RRRRRRRRRR..",
+  "...GGGGGGGGG..",
+  "..G........G..",
+  "GGGGGGGGGGGG..",
+];
+const DEER_A = [
+  "A.A.....",
+  ".A......",
+  "NBB.....",
+  ".BBBBBBB",
+  "..BBBBBB",
+  "..B.B..B",
+];
+const DEER_B = [
+  "A.A.....",
+  ".A......",
+  "NBB.....",
+  ".BBBBBBB",
+  "..BBBBBB",
+  "...B.BB.",
+];
+const ENGINE = [
+  "............KK....",
+  "..RRRRR.....KK....",
+  "..RYYYR....KKKK...",
+  "..RYYYR.RRRRRRRRL.",
+  "..RRRRRRRRRRRRRRR.",
+  "..RRRRRRRRRRRRRRRK",
+  "..GGGGGGGGGGGGGGGK",
+  "...KK..KK..KK.KK..",
+];
+const CAR = [
+  "WWWWWWWWWWWWWW",
+  "XXXXXXXXXXXXXX",
+  "XYYXYYXYYXYYXX",
+  "XYYXYYXYYXYYXX",
+  "XXXXXXXXXXXXXX",
+  "GGGGGGGGGGGGGG",
+  ".KK........KK.",
+];
+
+const SPRITE_COLORS: Record<string, RGB> = {
+  R: C.red,
+  W: C.white,
+  S: C.skin,
+  G: C.gold,
+  Y: C.window,
+  K: C.black,
+  L: C.gold,
+  A: C.deerDark,
+  B: C.deer,
+  N: C.deerDark,
+};
+
+// 4x4 ordered dithering
+const BAYER = [
+  [0, 8, 2, 10],
+  [12, 4, 14, 6],
+  [3, 11, 1, 9],
+  [15, 7, 13, 5],
+];
+
+function seeded(seed: number) {
+  let s = seed;
+  return () => {
+    s = (s * 16807) % 2147483647;
+    return (s - 1) / 2147483646;
+  };
+}
+
+export default function ChristmasScene({ className }: { className?: string }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = ref.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const work = document.createElement("canvas");
+    const wctx = work.getContext("2d")!;
+    const stat = document.createElement("canvas");
+    const sctx = stat.getContext("2d")!;
+
+    let W = 0,
+      H = 0,
+      CELL = 5,
+      dpr = 1;
+    let dotPattern: CanvasPattern | null = null;
+    let stars: { x: number; y: number; p: number }[] = [];
+    let flakes: { x: number; y: number; v: number; d: number }[] = [];
+    let ornaments: { x: number; y: number; c: RGB; p: number }[] = [];
+    let groundY = 0,
+      trackY = 0;
+    let treeX = 0,
+      treeTop = 0,
+      treeBase = 0;
+    let cabin = { x: 0, y: 0, w: 0, h: 0 };
+    const smoke: { x: number; y: number; life: number }[] = [];
+
+    const px = (c: CanvasRenderingContext2D, x: number, y: number, col: RGB, w = 1, h = 1) => {
+      c.fillStyle = col;
+      c.fillRect(Math.round(x), Math.round(y), w, h);
+    };
+
+    function sprite(
+      c: CanvasRenderingContext2D,
+      rows: string[],
+      x: number,
+      y: number,
+      map: Record<string, RGB>,
+    ) {
+      for (let r = 0; r < rows.length; r++) {
+        const row = rows[r]!;
+        for (let i = 0; i < row.length; i++) {
+          const ch = row[i]!;
+          if (ch === ".") continue;
+          const col = map[ch];
+          if (col) px(c, x + i, y + r, col);
+        }
+      }
+    }
+
+    function pine(c: CanvasRenderingContext2D, cx: number, base: number, h: number, dark = false) {
+      const body = dark ? C.pineDark : C.pine;
+      for (let r = 0; r < h; r++) {
+        const half = Math.floor((r / h) * (h * 0.42)) + ((r % 3) === 2 ? 1 : 0);
+        for (let i = -half; i <= half; i++) {
+          let col = body;
+          if (r % 3 === 0 && Math.abs(i) >= half - 1) col = C.snowShade; // snow on branch tips
+          if (!dark && i < 0 && Math.abs(i) < half - 1 && r % 3 !== 0) col = C.pineLight;
+          px(c, cx + i, base - h + r, col);
+        }
+      }
+      px(c, cx, base - h - 1, C.snow);
+      px(c, cx, base, C.trunk, 1, 2);
+    }
+
+    function buildStatic() {
+      const rnd = seeded(7);
+      // sky with dithered bands
+      const bands = [C.skyTop, C.skyMid, C.skyLow];
+      for (let y = 0; y < H; y++) {
+        const t = Math.min(1, y / (H * 0.62));
+        const f = t * (bands.length - 1);
+        const i = Math.min(bands.length - 2, Math.floor(f));
+        const frac = f - i;
+        for (let x = 0; x < W; x++) {
+          const th = (BAYER[y % 4]![x % 4]! + 0.5) / 16;
+          sctx.fillStyle = frac > th ? bands[i + 1]! : bands[i]!;
+          sctx.fillRect(x, y, 1, 1);
+        }
+      }
+
+      // moon
+      const mx = Math.round(W * (W < 140 ? 0.78 : 0.6)),
+        my = Math.round(H * 0.21),
+        mr = Math.max(5, Math.round(Math.min(W, H) * 0.045));
+      for (let y = -mr; y <= mr; y++)
+        for (let x = -mr; x <= mr; x++)
+          if (x * x + y * y <= mr * mr) {
+            const crater = (x - 2) * (x - 2) + (y + 1) * (y + 1) < 3 || (x + 3) * (x + 3) + (y - 3) * (y - 3) < 2;
+            px(sctx, mx + x, my + y, crater ? C.moonShade : C.moon);
+          }
+
+      // far mountains
+      const farBase = H * 0.58;
+      for (let x = 0; x < W; x++) {
+        const h =
+          Math.sin(x * 0.045 + 1.3) * H * 0.07 +
+          Math.sin(x * 0.11 + 0.4) * H * 0.035 +
+          Math.sin(x * 0.019) * H * 0.06;
+        const top = Math.round(farBase - H * 0.1 - h);
+        for (let y = top; y < H; y++) {
+          const snowLine = top + 3 + Math.round(Math.sin(x * 0.7) * 1.5);
+          const col = y < snowLine && top < farBase - H * 0.1 ? C.mtnFarSnow : C.mtnFar;
+          const th = (BAYER[y % 4]![x % 4]! + 0.5) / 16;
+          px(sctx, x, y, y < snowLine + 2 && y >= snowLine && th > 0.5 ? C.mtnFarSnow : col);
+        }
+      }
+      // near mountains
+      const nearBase = H * 0.7;
+      for (let x = 0; x < W; x++) {
+        const h =
+          Math.sin(x * 0.03 + 2.1) * H * 0.06 +
+          Math.sin(x * 0.083 + 1.7) * H * 0.03 +
+          Math.abs(Math.sin(x * 0.012 + 0.6)) * H * 0.08;
+        const top = Math.round(nearBase - H * 0.06 - h);
+        for (let y = top; y < H; y++) {
+          const col = y < top + 2 ? C.mtnNearSnow : C.mtnNear;
+          px(sctx, x, y, col);
+        }
+      }
+
+      // snowy ground
+      groundY = Math.round(H * 0.8);
+      trackY = Math.round(H * 0.86);
+      for (let y = groundY; y < H; y++)
+        for (let x = 0; x < W; x++) {
+          const th = (BAYER[y % 4]![x % 4]! + 0.5) / 16;
+          px(sctx, x, y, th < 0.18 + (y - groundY) * 0.01 ? C.snowShade : C.snow);
+        }
+
+      // distant pine line
+      for (let x = 2; x < W; x += 3 + Math.floor(rnd() * 4)) {
+        pine(sctx, x, groundY, 5 + Math.floor(rnd() * 6), true);
+      }
+
+      // cabin on the right
+      cabin = {
+        w: Math.max(18, Math.round(W * 0.07)),
+        h: Math.max(10, Math.round(H * 0.07)),
+        x: Math.round(W * 0.7),
+        y: 0,
+      };
+      cabin.y = groundY + 3 - cabin.h;
+      for (let y = 0; y < cabin.h; y++)
+        for (let x = 0; x < cabin.w; x++) px(sctx, cabin.x + x, cabin.y + y, y % 3 === 2 ? C.wallDark : C.wall);
+      // roof with snow
+      const roofH = Math.round(cabin.w / 2.4);
+      for (let r = 0; r < roofH; r++) {
+        const inset = Math.round(((roofH - r) / roofH) * (cabin.w / 2));
+        for (let x = -2 + inset; x < cabin.w + 2 - inset; x++)
+          px(sctx, cabin.x + x, cabin.y - roofH + r, r < 2 || r === roofH - 1 ? C.snow : C.redDark);
+      }
+      // chimney
+      px(sctx, cabin.x + cabin.w - 5, cabin.y - roofH - 2, C.wallDark, 3, roofH - 1);
+      px(sctx, cabin.x + cabin.w - 5, cabin.y - roofH - 3, C.snow, 3, 1);
+      // windows + door + wreath
+      px(sctx, cabin.x + 3, cabin.y + 3, C.window, 4, 3);
+      px(sctx, cabin.x + cabin.w - 7, cabin.y + 3, C.window, 4, 3);
+      const dx = cabin.x + Math.round(cabin.w / 2) - 2;
+      px(sctx, dx, cabin.y + cabin.h - 6, C.wallDark, 4, 6);
+      for (const [ox, oy] of [[1, 0], [2, 0], [0, 1], [3, 1], [0, 2], [3, 2], [1, 3], [2, 3]] as const)
+        px(sctx, dx + ox, cabin.y + cabin.h - 10 + oy, C.green);
+      px(sctx, dx + 1, cabin.y + cabin.h - 7, C.red, 2, 1);
+
+      // big decorated tree on the left
+      const th = Math.max(22, Math.round(H * 0.28));
+      treeX = Math.round(W * 0.16);
+      treeBase = groundY + 4;
+      treeTop = treeBase - th;
+      for (let r = 0; r < th; r++) {
+        const tier = r % 7;
+        const half = Math.round((r / th) * (th * 0.38)) + Math.round(tier * 0.5);
+        for (let i = -half; i <= half; i++) {
+          let col = i < -half / 3 ? C.pineLight : C.pine;
+          if (tier === 0 && Math.abs(i) >= half - 1) col = C.snow;
+          px(sctx, treeX + i, treeTop + r, col);
+        }
+      }
+      px(sctx, treeX - 1, treeBase, C.trunk, 3, 3);
+      // presents
+      px(sctx, treeX - 9, treeBase - 1, C.red, 5, 4);
+      px(sctx, treeX - 7, treeBase - 1, C.gold, 1, 4);
+      px(sctx, treeX + 5, treeBase, C.green, 5, 3);
+      px(sctx, treeX + 7, treeBase, C.red, 1, 3);
+      // ornament spots
+      ornaments = [];
+      const ornCols = [C.red, C.gold, C.blue, C.white, C.red];
+      for (let k = 0; k < Math.round(th * 1.2); k++) {
+        const r = 3 + Math.floor(rnd() * (th - 4));
+        const half = Math.round((r / th) * (th * 0.38));
+        const x = treeX + Math.round((rnd() * 2 - 1) * (half - 1));
+        ornaments.push({ x, y: treeTop + r, c: ornCols[k % ornCols.length]!, p: rnd() * 6 });
+      }
+
+      // a few nearer pines
+      pine(sctx, Math.round(W * 0.05), groundY + 6, 12);
+      pine(sctx, Math.round(W * 0.3), groundY + 5, 10);
+      pine(sctx, Math.round(W * 0.58), groundY + 5, 13);
+      pine(sctx, Math.round(W * 0.92), groundY + 6, 11);
+
+      // train track
+      for (let x = 0; x < W; x++) {
+        if (x % 3 === 0) px(sctx, x, trackY + 1, C.tie);
+        px(sctx, x, trackY, C.rail);
+      }
+
+      // stars
+      stars = [];
+      for (let k = 0; k < Math.round((W * H) / 180); k++) {
+        const y = Math.floor(rnd() * H * 0.5);
+        stars.push({ x: Math.floor(rnd() * W), y, p: rnd() * 6 });
+      }
+
+      // snowflakes
+      flakes = [];
+      for (let k = 0; k < Math.round((W * H) / 140); k++)
+        flakes.push({ x: rnd() * W, y: rnd() * H, v: 0.08 + rnd() * 0.22, d: rnd() * 6 });
+    }
+
+    function resize() {
+      const rect = canvas!.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      CELL = rect.width < 640 ? 4 : 5;
+      W = Math.ceil(rect.width / CELL);
+      H = Math.ceil(rect.height / CELL);
+      canvas!.width = Math.round(rect.width * dpr);
+      canvas!.height = Math.round(rect.height * dpr);
+      work.width = stat.width = W;
+      work.height = stat.height = H;
+
+      // dot mask: dark gaps between round "LEDs"
+      const cellPx = CELL * dpr;
+      const m = document.createElement("canvas");
+      m.width = m.height = Math.max(2, Math.round(cellPx));
+      const mctx = m.getContext("2d")!;
+      mctx.fillStyle = "#070b26";
+      mctx.fillRect(0, 0, m.width, m.height);
+      mctx.globalCompositeOperation = "destination-out";
+      mctx.beginPath();
+      mctx.arc(m.width / 2, m.height / 2, m.width * 0.43, 0, Math.PI * 2);
+      mctx.fill();
+      dotPattern = ctx!.createPattern(m, "repeat");
+
+      buildStatic();
+    }
+
+    function lights(t: number) {
+      // three swags of string lights across the top
+      const swags = 3;
+      const span = W / swags;
+      const top = 1;
+      const sag = Math.max(3, H * 0.035);
+      const cols = [C.red, C.green, C.gold, C.blue];
+      let bulb = 0;
+      for (let s = 0; s < swags; s++) {
+        for (let i = 0; i <= Math.ceil(span); i++) {
+          const x = s * span + i;
+          const u = (2 * i) / span - 1;
+          const y = top + sag * (1 - u * u);
+          px(wctx, x, y, "#1c2140");
+          if (i % 8 === 4) {
+            const col = cols[bulb % cols.length]!;
+            const on = Math.sin(t * 2.2 + bulb * 1.7) > -0.35;
+            if (on) {
+              wctx.globalAlpha = 0.3;
+              px(wctx, x - 2, y, col, 7, 6);
+              wctx.globalAlpha = 1;
+            }
+            px(wctx, x, y + 1, on ? col : "#2a2f52", 3, 3);
+            bulb++;
+          }
+        }
+      }
+    }
+
+    function frame(now: number) {
+      const t = now / 1000;
+      wctx.drawImage(stat, 0, 0);
+
+      // twinkling stars
+      for (const s of stars) {
+        const b = Math.sin(t * 1.6 + s.p);
+        if (b > 0.2) px(wctx, s.x, s.y, b > 0.85 ? C.white : "#9fb0ff");
+      }
+
+      lights(t);
+
+      // tree ornaments + star
+      for (const o of ornaments) if (Math.sin(t * 2.4 + o.p) > -0.2) px(wctx, o.x, o.y, o.c);
+      const glow = Math.sin(t * 3) > 0 ? C.gold : C.window;
+      px(wctx, treeX, treeTop - 3, glow);
+      px(wctx, treeX - 1, treeTop - 2, glow, 3, 1);
+      px(wctx, treeX, treeTop - 1, glow);
+
+      // Santa's sleigh crossing the sky, right to left, every ~16s
+      const loop = 16;
+      const st = (t % loop) / loop;
+      const teamW = 4 * 10 + 16;
+      const sx = W + 10 - st * (W + teamW + 30);
+      const sy = H * 0.19 + Math.sin(t * 2) * 2;
+      const legs = Math.floor(t * 6) % 2 === 0 ? DEER_A : DEER_B;
+      for (let k = 0; k < 4; k++) {
+        const map = { ...SPRITE_COLORS, N: k === 0 ? (Math.sin(t * 8) > 0 ? C.red : C.redDark) : C.deerDark };
+        sprite(wctx, legs, sx + k * 10, sy + (k % 2), map);
+      }
+      for (let x = Math.round(sx + 6); x < sx + 4 * 10 + 2; x++) px(wctx, x, sy + 3, C.gold);
+      sprite(wctx, SANTA, sx + 4 * 10 + 2, sy - 4, SPRITE_COLORS);
+
+      // train crossing left to right
+      const cars = 4;
+      const trainLen = ENGINE[0]!.length + cars * (CAR[0]!.length + 1);
+      const tx = ((t * 9) % (W + trainLen + 20)) - trainLen;
+      const ty = trackY - ENGINE.length;
+      for (let k = 0; k < cars; k++) {
+        const map = { ...SPRITE_COLORS, X: k % 2 === 0 ? C.green : C.red };
+        sprite(wctx, CAR, tx + k * (CAR[0]!.length + 1), trackY - CAR.length, map);
+      }
+      const ex = tx + cars * (CAR[0]!.length + 1);
+      sprite(wctx, ENGINE, ex, ty, SPRITE_COLORS);
+      // smoke from engine and cabin
+      if (Math.random() < 0.25) smoke.push({ x: ex + 12.5, y: ty - 1, life: 1 });
+      if (Math.random() < 0.1) smoke.push({ x: cabin.x + cabin.w - 4, y: cabin.y - Math.round(cabin.w / 2.4) - 4, life: 1 });
+      for (let i = smoke.length - 1; i >= 0; i--) {
+        const p = smoke[i]!;
+        p.y -= 0.25;
+        p.x -= 0.12;
+        p.life -= 0.012;
+        if (p.life <= 0) smoke.splice(i, 1);
+        else {
+          wctx.globalAlpha = p.life * 0.8;
+          px(wctx, p.x, p.y, C.smoke, p.life > 0.5 ? 2 : 1, p.life > 0.5 ? 2 : 1);
+          wctx.globalAlpha = 1;
+        }
+      }
+
+      // cabin window flicker
+      if (Math.sin(t * 5) > 0.7) px(wctx, cabin.x + 4, cabin.y + 4, C.gold, 2, 1);
+
+      // falling snow
+      for (const f of flakes) {
+        if (!reduce) {
+          f.y += f.v;
+          f.x += Math.sin(t + f.d) * 0.08;
+          if (f.y > H) {
+            f.y = -1;
+            f.x = Math.random() * W;
+          }
+        }
+        px(wctx, f.x, f.y, C.white);
+      }
+
+      // scale the grid up and lay the dot mask over it
+      ctx!.imageSmoothingEnabled = false;
+      ctx!.drawImage(work, 0, 0, W * CELL * dpr, H * CELL * dpr);
+      if (dotPattern) {
+        ctx!.fillStyle = dotPattern;
+        ctx!.fillRect(0, 0, canvas!.width, canvas!.height);
+      }
+    }
+
+    let raf = 0;
+    let last = 0;
+    let visible = true;
+    const loopFn = (now: number) => {
+      raf = requestAnimationFrame(loopFn);
+      if (!visible || now - last < 1000 / 30) return;
+      last = now;
+      frame(now);
+    };
+
+    resize();
+    if (reduce) frame(4000);
+    else raf = requestAnimationFrame(loopFn);
+
+    const io = new IntersectionObserver(([e]) => {
+      visible = !!e?.isIntersecting;
+    });
+    io.observe(canvas);
+    let rt: ReturnType<typeof setTimeout>;
+    const onResize = () => {
+      clearTimeout(rt);
+      rt = setTimeout(() => {
+        resize();
+        if (reduce) frame(4000);
+      }, 150);
+    };
+    window.addEventListener("resize", onResize);
+    return () => {
+      cancelAnimationFrame(raf);
+      io.disconnect();
+      window.removeEventListener("resize", onResize);
+    };
+  }, []);
+
+  return <canvas ref={ref} className={className} aria-hidden="true" />;
+}

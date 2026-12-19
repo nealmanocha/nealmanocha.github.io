@@ -75,6 +75,31 @@
     color-scheme: dark;
   }
 
+  /* Christmas: midnight blue with red, green and gold */
+  html[data-palette="christmas"] {
+    --background: 231 62% 11%;
+    --foreground: 222 100% 97%;
+    --card: 231 52% 15%;
+    --card-foreground: 222 100% 97%;
+    --popover: 231 52% 15%;
+    --popover-foreground: 222 100% 97%;
+    --primary: 4 74% 55%;
+    --primary-foreground: 222 100% 97%;
+    --secondary: 142 60% 42%;
+    --secondary-foreground: 225 30% 75%;
+    --muted: 231 42% 19%;
+    --muted-foreground: 225 32% 76%;
+    --accent: 231 42% 19%;
+    --accent-foreground: 222 100% 97%;
+    --border: 231 38% 26%;
+    --input: 231 38% 26%;
+    --ring: 4 74% 55%;
+    --glow-a: 142 60% 40%;
+    --glow-b: 4 74% 50%;
+    --grain-opacity: 0.04;
+    color-scheme: dark;
+  }
+
   html[data-palette="sand"] {
     --background: 37 44% 92%;
     --foreground: 25 29% 13%;
@@ -168,5 +193,74 @@
       animation-duration: 0.01ms !important;
       transition-duration: 0.01ms !important;
     }
+  }
+}
+
+/* Christmas pixel styling */
+@layer base {
+  html[data-palette="christmas"] h1,
+  html[data-palette="christmas"] h2,
+  html[data-palette="christmas"] h3,
+  html[data-palette="christmas"] .clash-grotesk {
+    font-family: "Silkscreen", monospace;
+    letter-spacing: 0.01em;
+    font-weight: 400;
+  }
+  html[data-palette="christmas"] h1.text-gradient {
+    background: none;
+    color: hsl(var(--foreground));
+    -webkit-text-fill-color: currentColor;
+    text-shadow:
+      4px 4px 0 hsl(var(--primary)),
+      8px 8px 0 hsl(var(--secondary));
+  }
+  html[data-palette="christmas"] .text-gradient {
+    background: none;
+    color: hsl(var(--primary));
+    -webkit-text-fill-color: currentColor;
+  }
+  html[data-palette="christmas"] .nav-link,
+  html[data-palette="christmas"] .pixel-mono {
+    font-family: "JetBrains Mono", monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.72rem;
+  }
+  /* square, pixel-style corners */
+  html[data-palette="christmas"] .rounded-lg,
+  html[data-palette="christmas"] .rounded-xl,
+  html[data-palette="christmas"] .rounded-2xl,
+  html[data-palette="christmas"] .rounded-3xl,
+  html[data-palette="christmas"] .rounded-md,
+  html[data-palette="christmas"] .rounded-full:not(.keep-round),
+  html[data-palette="christmas"] button {
+    border-radius: 0 !important;
+  }
+}
+@layer base {
+  html[data-palette="christmas"] .nav-link {
+    text-shadow: 0 1px 0 #050820, 0 0 8px #050820;
+  }
+}
+
+/* Christmas: brighter nav and hero signature for contrast over the scene */
+@layer base {
+  html[data-palette="christmas"] .nav-link {
+    color: hsl(var(--foreground));
+    font-weight: 600;
+    text-shadow:
+      1px 1px 0 #050820,
+      -1px -1px 0 #050820,
+      0 0 10px #050820;
+  }
+  html[data-palette="christmas"] .nav-link:hover,
+  html[data-palette="christmas"] .nav-active {
+    color: #f5c542 !important;
+  }
+  html[data-palette="christmas"] .pixel-sig {
+    font-family: "JetBrains Mono", monospace;
+    text-shadow:
+      1px 1px 0 #050820,
+      0 0 10px #050820;
   }
 }

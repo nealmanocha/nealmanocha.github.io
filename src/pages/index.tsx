@@ -22,6 +22,9 @@ import {
   type Variants,
 } from "framer-motion";
 import { EMAIL } from "@/components/Footer";
+import { CHRISTMAS } from "@/lib/theme";
+import ChristmasScene from "@/components/ChristmasScene";
+import Snowfall from "@/components/Snowfall";
 
 /* ---------------------------------------------------------------- */
 /*  Content. Edit text here.                                        */
@@ -434,19 +437,35 @@ export default function Home() {
   return (
     <Container>
       <div ref={refScrollContainer}>
-        <Gradient />
+        {CHRISTMAS ? <Snowfall /> : <Gradient />}
 
         {/* Hero */}
         <section
           id="home"
           data-scroll-section
-          className="flex w-full items-center pb-8 pt-24 xl:min-h-screen xl:pt-28"
+          className={cn(
+            "relative flex w-full",
+            CHRISTMAS
+              ? "min-h-[100svh] items-start pb-8 pt-28 xl:min-h-screen xl:pt-32"
+              : "items-center pb-8 pt-24 xl:min-h-screen xl:pt-28",
+          )}
         >
+          {CHRISTMAS && (
+            <div className="pointer-events-none absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2">
+              <ChristmasScene className="h-full w-full" />
+              <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-b from-transparent to-background" />
+            </div>
+          )}
           <motion.div
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-            className="relative flex w-full flex-col items-center gap-12 rounded-[2rem] border border-foreground/10 bg-card/30 p-6 pb-10 shadow-2xl shadow-black/30 backdrop-blur-xl sm:p-10 xl:flex-row xl:justify-between xl:p-14 xl:pb-20"
+            className={cn(
+              "flex w-full flex-col items-center gap-12 xl:flex-row xl:justify-between",
+              CHRISTMAS
+                ? "xl:items-start"
+                : "relative rounded-[2rem] border border-foreground/10 bg-card/30 p-6 pb-10 shadow-2xl shadow-black/30 backdrop-blur-xl sm:p-10 xl:p-14 xl:pb-20",
+            )}
           >
           <motion.div
             className={styles.intro}
@@ -456,7 +475,10 @@ export default function Home() {
           >
             <motion.h1
               variants={heroItem}
-              className="clash-grotesk text-gradient text-6xl font-medium leading-[0.95] tracking-tight sm:text-7xl 2xl:text-9xl"
+              className={cn(
+                "clash-grotesk text-gradient font-medium leading-[0.95] tracking-tight",
+                CHRISTMAS ? "text-5xl sm:text-6xl 2xl:text-7xl" : "text-6xl sm:text-7xl 2xl:text-9xl",
+              )}
             >
               Neal Manocha
             </motion.h1>
@@ -469,7 +491,10 @@ export default function Home() {
             </motion.p>
             <motion.div
               variants={heroItem}
-              className="flex items-center gap-3 text-xs uppercase tracking-[0.18em] text-muted-foreground"
+              className={cn(
+                "flex items-center gap-3 text-xs uppercase tracking-[0.18em]",
+                CHRISTMAS ? "pixel-sig font-semibold text-foreground" : "text-muted-foreground",
+              )}
             >
               <motion.span
                 initial={{ scaleX: 0 }}
@@ -516,9 +541,18 @@ export default function Home() {
             transition={{ duration: 1.1, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
             data-scroll
             data-scroll-speed="-.01"
-            className="w-full max-w-[340px] xl:max-w-[380px]"
+            className={cn(
+              "w-full",
+              CHRISTMAS ? "hidden max-w-[260px] xl:block" : "max-w-[340px] xl:max-w-[380px]",
+            )}
           >
-            <div data-tilt className={styles.photo}>
+            <div
+              data-tilt
+              className={cn(
+                styles.photo,
+                CHRISTMAS && "!rounded-none border-4 border-primary shadow-[8px_8px_0_0_hsl(var(--secondary))]",
+              )}
+            >
               <Image
                 src="/assets/headshot.webp"
                 alt="Neal Manocha"
