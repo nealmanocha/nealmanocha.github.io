@@ -55,7 +55,7 @@ export default function Footer() {
           </Button>
         </Link>
       </div>
-      <div className="h-1 bg-[radial-gradient(closest-side,hsl(var(--primary)),hsl(var(--secondary)/0.5),transparent)] opacity-60" />
+      <div className="candy-bar h-1 bg-[radial-gradient(closest-side,hsl(var(--primary)),hsl(var(--secondary)/0.5),transparent)] opacity-60" />
     </footer>
   );
 }

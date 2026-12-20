@@ -618,7 +618,7 @@ export default function Home() {
         <section id="experience" data-scroll-section>
           <div className="my-32">
             <Reveal>
-              <h2 className="text-4xl font-semibold tracking-tighter xl:text-6xl">
+              <h2 className="section-title text-4xl font-semibold tracking-tighter xl:text-6xl">
                 Experience
               </h2>
             </Reveal>
@@ -628,12 +628,12 @@ export default function Home() {
               <div className="absolute left-[7px] top-2 h-[calc(100%-1rem)] w-px bg-border md:left-[11px]" />
               <motion.div
                 style={{ scaleY: lineScale }}
-                className="absolute left-[7px] top-2 h-[calc(100%-1rem)] w-px origin-top bg-gradient-to-b from-primary to-secondary md:left-[11px]"
+                className="candy-line absolute left-[7px] top-2 h-[calc(100%-1rem)] w-px origin-top bg-gradient-to-b from-primary to-secondary md:left-[11px]"
               />
               <div className="space-y-14">
                 {experience.map((job) => (
                   <Reveal key={job.company} className="relative">
-                    <span className="absolute -left-8 top-1.5 h-4 w-4 rounded-full border-2 border-primary bg-background md:-left-12 md:h-6 md:w-6" />
+                    <span className="peppermint keep-round absolute -left-8 top-1.5 h-4 w-4 rounded-full border-2 border-primary bg-background md:-left-12 md:h-6 md:w-6" />
                     <div className="flex flex-col justify-between gap-1 md:flex-row md:items-baseline">
                       <div>
                         <h3 className="clash-grotesk text-2xl font-medium tracking-tight xl:text-3xl">
@@ -706,7 +706,7 @@ export default function Home() {
           </div>
           <div className="my-32">
             <Reveal>
-              <h2 className="text-4xl font-semibold tracking-tighter xl:text-6xl">
+              <h2 className="section-title text-4xl font-semibold tracking-tighter xl:text-6xl">
                 Projects
               </h2>
             </Reveal>
@@ -760,7 +760,7 @@ export default function Home() {
         <section id="leadership" data-scroll-section>
           <div className="my-24">
             <Reveal>
-              <h2 className="text-4xl font-semibold tracking-tighter xl:text-6xl">
+              <h2 className="section-title text-4xl font-semibold tracking-tighter xl:text-6xl">
                 Leadership and Campus
               </h2>
             </Reveal>
@@ -796,7 +796,7 @@ export default function Home() {
         <section id="skills" data-scroll-section>
           <div className="my-32">
             <Reveal>
-              <h2 className="text-4xl font-semibold tracking-tighter xl:text-6xl">
+              <h2 className="section-title text-4xl font-semibold tracking-tighter xl:text-6xl">
                 Skills
               </h2>
             </Reveal>
@@ -816,7 +816,7 @@ export default function Home() {
                       hidden: { scaleY: 0 },
                       visible: { scaleY: 1, transition: { duration: 1.1, ease: [0.22, 1, 0.36, 1] } },
                     }}
-                    className="absolute left-0 top-0 h-full w-px origin-top bg-gradient-to-b from-primary via-primary/40 to-transparent"
+                    className="candy-line absolute left-0 top-0 h-full w-px origin-top bg-gradient-to-b from-primary via-primary/40 to-transparent"
                   />
                   <motion.p
                     variants={fadeUp}

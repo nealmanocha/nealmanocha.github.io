@@ -122,6 +122,24 @@ const CABOOSE = [
   "GGGGGGGGGGGGGG",
   ".KK........KK.",
 ];
+// candy cane stuck in the snow ("S" cells are striped)
+const CANE = [
+  ".SSSS.",
+  "SS..SS",
+  "SS..SS",
+  "....SS",
+  "....SS",
+  "....SS",
+  "....SS",
+  "....SS",
+  "....SS",
+  "....SS",
+  "....SS",
+  "....SS",
+];
+// peppermint candy
+const MINT = [".SWS.", "SWSWS", "WSHSW", "SWSWS", ".SWS."];
+
 // candy-stripe streamliner ("S" cells are striped red and white)
 const STREAM_ENGINE = [
   "WWWWWWWWWWWWWW....",
@@ -479,6 +497,35 @@ export default function ChristmasScene({ className }: { className?: string }) {
       for (let x = 0; x < W; x++) {
         if (x % 3 === 0) px(sctx, x, trackY + 1, C.tie);
         px(sctx, x, trackY, C.rail);
+      }
+
+      // candy canes and peppermints along the front of the snow
+      {
+        const caneY = H - CANE.length - 2;
+        if (caneY > trackY + 2) {
+          const step = Math.max(18, Math.round(W / 9));
+          let k = 0;
+          for (let x = Math.round(step / 2); x < W - 6; x += step) {
+            if (Math.abs(x - W / 2) < 12) continue; // keep the scroll arrow clear
+            for (let r = 0; r < CANE.length; r++)
+              for (let i = 0; i < CANE[r]!.length; i++)
+                if (CANE[r]![i] === "S")
+                  px(sctx, x + i, caneY + r, (i + r) % 4 < 2 ? C.red : C.white);
+            // a little snow mound at the base
+            px(sctx, x + 2, caneY + CANE.length, C.snow, 5, 1);
+            if (k % 2 === 0) {
+              const mx = x + 9,
+                my = H - 7;
+              MINT.forEach((row, ry) =>
+                row.split("").forEach((ch, rx) => {
+                  const col = ch === "S" ? C.red : ch === "W" ? C.white : ch === "H" ? "#ffd0c8" : null;
+                  if (col) px(sctx, mx + rx, my + ry, col);
+                }),
+              );
+            }
+            k++;
+          }
+        }
       }
 
       // stars
