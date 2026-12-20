@@ -25,6 +25,7 @@ import { EMAIL } from "@/components/Footer";
 import { CHRISTMAS } from "@/lib/theme";
 import ChristmasScene from "@/components/ChristmasScene";
 import Snowfall from "@/components/Snowfall";
+import PixelWoodFrame from "@/components/PixelWoodFrame";
 
 /* ---------------------------------------------------------------- */
 /*  Content. Edit text here.                                        */
@@ -543,29 +544,37 @@ export default function Home() {
             data-scroll-speed="-.01"
             className={cn(
               "w-full",
-              CHRISTMAS ? "hidden max-w-[260px] xl:block" : "max-w-[340px] xl:max-w-[380px]",
+              CHRISTMAS ? "hidden max-w-[300px] xl:block" : "max-w-[340px] xl:max-w-[380px]",
             )}
           >
-            <div
-              data-tilt
-              className={cn(
-                styles.photo,
-                CHRISTMAS && "!rounded-none border-4 border-primary shadow-[8px_8px_0_0_hsl(var(--secondary))]",
-              )}
-            >
-              <Image
-                src="/assets/headshot.webp"
-                alt="Neal Manocha"
-                fill
-                priority
-                sizes="(min-width: 1280px) 400px, 340px"
-                className="object-cover"
-              />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background/90 to-transparent p-5 pt-16">
-                <p className="text-sm font-medium">Atlanta, GA</p>
-                <p className="text-xs text-muted-foreground">Open to relocation</p>
-              </div>
-            </div>
+            {(() => {
+              const photo = (
+                <div
+                  data-tilt={CHRISTMAS ? undefined : true}
+                  className={cn(styles.photo, CHRISTMAS && "!rounded-none !border-0")}
+                >
+                  <Image
+                    src="/assets/headshot.webp"
+                    alt="Neal Manocha"
+                    fill
+                    priority
+                    sizes="(min-width: 1280px) 400px, 340px"
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background/90 to-transparent p-5 pt-16">
+                    <p className="text-sm font-medium">Atlanta, GA</p>
+                    <p className="text-xs text-muted-foreground">Open to relocation</p>
+                  </div>
+                </div>
+              );
+              return CHRISTMAS ? (
+                <div data-tilt className="drop-shadow-[6px_8px_0_rgba(5,8,32,0.6)]">
+                  <PixelWoodFrame>{photo}</PixelWoodFrame>
+                </div>
+              ) : (
+                photo
+              );
+            })()}
           </motion.div>
           </motion.div>
         </section>
