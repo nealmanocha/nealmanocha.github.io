@@ -92,6 +92,55 @@ const CAR = [
   ".KK........KK.",
 ];
 
+// gift freight cars
+const GIFT_CAR = [
+  "...Y......Y...",
+  "..RYR....QYQ..",
+  "..RYR.PP.QYQ..",
+  "..RYR.PP.QYQ..",
+  "KKKKKKKKKKKKKK",
+  "GGGGGGGGGGGGGG",
+  ".KK........KK.",
+];
+const TREE_CAR = [
+  "......T.......",
+  ".....TTT......",
+  "....TTTTT.....",
+  "...TTTTTTT....",
+  "......D.......",
+  "KKKKKKKKKKKKKK",
+  "GGGGGGGGGGGGGG",
+  ".KK........KK.",
+];
+const CABOOSE = [
+  "....WWWWWW....",
+  "....RRRRRR....",
+  "WWWWWWWWWWWWWW",
+  "RRRRRRRRRRRRRR",
+  "RYYRRRRRRRYYRR",
+  "RRRRRRRRRRRRRR",
+  "GGGGGGGGGGGGGG",
+  ".KK........KK.",
+];
+// candy-stripe streamliner ("S" cells are striped red and white)
+const STREAM_ENGINE = [
+  "WWWWWWWWWWWWWW....",
+  "SSSSSSSSSSSSSSSS..",
+  "SYYSYYSYYSSSSSSSS.",
+  "SSSSSSSSSSSSSSSSSL",
+  "SSSSSSSSSSSSSSSSS.",
+  "GGGGGGGGGGGGGGGG..",
+  ".KK...KK....KK....",
+];
+const STREAM_CAR = [
+  "WWWWWWWWWWWWWW",
+  "SSSSSSSSSSSSSS",
+  "SYYSYYSYYSYYSS",
+  "SSSSSSSSSSSSSS",
+  "GGGGGGGGGGGGGG",
+  ".KK........KK.",
+];
+
 const SPRITE_COLORS: Record<string, RGB> = {
   R: C.red,
   W: C.white,
@@ -103,7 +152,46 @@ const SPRITE_COLORS: Record<string, RGB> = {
   A: C.deerDark,
   B: C.deer,
   N: C.deerDark,
+  Q: C.green,
+  P: C.blue,
+  T: C.pine,
+  D: C.trunk,
 };
+
+type TrainDef = {
+  engine: string[];
+  engineMap?: Record<string, RGB>;
+  cars: { rows: string[]; map?: Record<string, RGB> }[]; // left to right, engine is on the right
+  chimney: number | null; // smoke x offset in the engine sprite
+  speed: number; // cells per second
+};
+
+const TRAINS: TrainDef[] = [
+  {
+    engine: ENGINE,
+    cars: [
+      { rows: CAR, map: { X: C.green } },
+      { rows: CAR, map: { X: C.red } },
+      { rows: CAR, map: { X: C.green } },
+      { rows: CAR, map: { X: C.red } },
+    ],
+    chimney: 12.5,
+    speed: 9,
+  },
+  {
+    engine: ENGINE,
+    engineMap: { R: C.green },
+    cars: [{ rows: CABOOSE }, { rows: TREE_CAR }, { rows: GIFT_CAR }, { rows: TREE_CAR }, { rows: GIFT_CAR }],
+    chimney: 12.5,
+    speed: 8,
+  },
+  {
+    engine: STREAM_ENGINE,
+    cars: [{ rows: STREAM_CAR }, { rows: STREAM_CAR }, { rows: STREAM_CAR }],
+    chimney: null,
+    speed: 14,
+  },
+];
 
 // 5x7 block letters for the hillside sign
 const LETTERS: Record<string, string[]> = {
@@ -160,6 +248,8 @@ export default function ChristmasScene({ className }: { className?: string }) {
       treeBase = 0;
     let cabin = { x: 0, y: 0, w: 0, h: 0 };
     const smoke: { x: number; y: number; life: number }[] = [];
+    let trainIdx = 0;
+    let trainStart: number | null = null;
     let signBulbs: { x: number; y: number; c: RGB; p: number }[] = [];
 
     const px = (c: CanvasRenderingContext2D, x: number, y: number, col: RGB, w = 1, h = 1) => {
@@ -179,7 +269,7 @@ export default function ChristmasScene({ className }: { className?: string }) {
         for (let i = 0; i < row.length; i++) {
           const ch = row[i]!;
           if (ch === ".") continue;
-          const col = map[ch];
+          const col = ch === "S" ? ((i + r) % 4 < 2 ? C.red : C.white) : map[ch];
           if (col) px(c, x + i, y + r, col);
         }
       }
@@ -504,19 +594,27 @@ export default function ChristmasScene({ className }: { className?: string }) {
       for (let x = Math.round(sx + 6); x < sx + 4 * 10 + 2; x++) px(wctx, x, sy + 3, C.gold);
       sprite(wctx, SANTA, sx + 4 * 10 + 2, sy - 4, SPRITE_COLORS);
 
-      // train crossing left to right
-      const cars = 4;
-      const trainLen = ENGINE[0]!.length + cars * (CAR[0]!.length + 1);
-      const tx = ((t * 9) % (W + trainLen + 20)) - trainLen;
-      const ty = trackY - ENGINE.length;
-      for (let k = 0; k < cars; k++) {
-        const map = { ...SPRITE_COLORS, X: k % 2 === 0 ? C.green : C.red };
-        sprite(wctx, CAR, tx + k * (CAR[0]!.length + 1), trackY - CAR.length, map);
+      // trains take turns crossing left to right
+      const train = TRAINS[trainIdx]!;
+      const carW = train.cars.reduce((sum, c) => sum + c.rows[0]!.length + 1, 0);
+      const trainLen = carW + train.engine[0]!.length;
+      if (trainStart === null) trainStart = reduce ? t - (W * 0.45 + trainLen) / train.speed : t;
+      const tx = (t - trainStart) * train.speed - trainLen;
+      if (tx > W + 4) {
+        trainIdx = (trainIdx + 1) % TRAINS.length;
+        trainStart = t + 1.5; // short pause between trains
       }
-      const ex = tx + cars * (CAR[0]!.length + 1);
-      sprite(wctx, ENGINE, ex, ty, SPRITE_COLORS);
+      let cx = tx;
+      for (const car of train.cars) {
+        sprite(wctx, car.rows, cx, trackY - car.rows.length, { ...SPRITE_COLORS, ...car.map });
+        cx += car.rows[0]!.length + 1;
+      }
+      const ex = cx;
+      const ty = trackY - train.engine.length;
+      sprite(wctx, train.engine, ex, ty, { ...SPRITE_COLORS, ...train.engineMap });
       // smoke from engine and cabin
-      if (Math.random() < 0.25) smoke.push({ x: ex + 12.5, y: ty - 1, life: 1 });
+      if (train.chimney !== null && tx > -trainLen && tx < W && Math.random() < 0.25)
+        smoke.push({ x: ex + train.chimney, y: ty - 1, life: 1 });
       if (Math.random() < 0.1) smoke.push({ x: cabin.x + cabin.w - 4, y: cabin.y - Math.round(cabin.w / 2.4) - 4, life: 1 });
       for (let i = smoke.length - 1; i >= 0; i--) {
         const p = smoke[i]!;
