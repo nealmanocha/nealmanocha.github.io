@@ -392,9 +392,10 @@ export default function Home() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     async function getLocomotive() {
+      if (!refScrollContainer.current) return;
       const Locomotive = (await import("locomotive-scroll")).default;
       locoRef.current = new Locomotive({
-        el: refScrollContainer.current ?? new HTMLElement(),
+        el: refScrollContainer.current,
         smooth: true,
       });
     }

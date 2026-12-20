@@ -184,6 +184,7 @@ export default function PixelWoodFrame({
     }
 
     function draw(t: number) {
+      if (W <= 0 || H <= 0) return; // frame is hidden (e.g. on phones)
       ctx.imageSmoothingEnabled = false;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -211,6 +212,7 @@ export default function PixelWoodFrame({
       cv.height = H * CELL * dpr;
       cv.style.width = `${W * CELL}px`;
       cv.style.height = `${H * CELL}px`;
+      if (W <= 0 || H <= 0) return;
       build();
       draw(performance.now() / 1000);
     }

@@ -140,6 +140,87 @@ const CANE = [
 // peppermint candy
 const MINT = [".SWS.", "SWSWS", "WSHSW", "SWSWS", ".SWS."];
 
+// winter friends standing in the snow
+const SNOWMAN = [
+  "...KKK...",
+  "..KKKKK..",
+  "..WWWWW..",
+  "..WKWKW..",
+  "..WWOOW..",
+  "...WWW...",
+  "..RRRRRR.",
+  "TWWWWWWRT",
+  "WWWKWWWRW",
+  "WWWWWWWWW",
+  "WWWKWWWWW",
+  "WWWWWWWWW",
+  ".WWWWWWW.",
+];
+const PENGUIN_A = [".KKK.", "KWKWK", "KWOWK", "KWWWK", "KWWWK", ".KWK.", ".O.O."];
+const PENGUIN_B = [".KKK.", "KWKWK", "KWOWK", "KWWWK", "KWWWK", ".KWK.", "O...O"];
+const BEAR_A = [
+  "..........WW..",
+  ".WWWWWWWWWWWW.",
+  "WWWWWWWWWWWKWW",
+  "WWWWWWWWWWWWWK",
+  "WWWWWWWWWWWWW.",
+  "EWWWWWWWWWW...",
+  ".WW.WW..WW.WW.",
+  ".WW.WW..WW.WW.",
+];
+const BEAR_B = [
+  "..........WW..",
+  ".WWWWWWWWWWWW.",
+  "WWWWWWWWWWWKWW",
+  "WWWWWWWWWWWWWK",
+  "WWWWWWWWWWWWW.",
+  "EWWWWWWWWWW...",
+  "..WWWW..WWWW..",
+  "..W..W..W..W..",
+];
+const YETI_A = [
+  "...WWWW...",
+  "..WWWWWW..",
+  "..WFFFFW..",
+  "..WFKFKW..",
+  "..WFFFFW..",
+  "..WFMMFW..",
+  "WWWWWWWWWW",
+  "WWWWWWWWWW",
+  "W.WWWWWW.W",
+  "..WWWWWW..",
+  "..WWWWWW..",
+  "..WW..WW..",
+  "..WW..WW..",
+  ".FFF..FFF.",
+];
+const YETI_B = [
+  "...WWWW...",
+  "W.WWWWWW..",
+  "W.WFFFFW..",
+  "W.WFKFKW..",
+  "W.WFFFFW..",
+  "WWWFMMFW..",
+  ".WWWWWWWWW",
+  "..WWWWWWWW",
+  "..WWWWWW.W",
+  "..WWWWWW..",
+  "..WWWWWW..",
+  "..WW..WW..",
+  "..WW..WW..",
+  ".FFF..FFF.",
+];
+const FRIEND_COLORS: Record<string, RGB> = {
+  W: "#ffffff",
+  K: "#141414",
+  O: "#f28c28",
+  R: "#e0392f",
+  T: "#5a3418",
+  F: "#8fa0d8",
+  M: "#3a2a4a",
+  E: "#9aa8d8",
+};
+
 // candy-stripe streamliner ("S" cells are striped red and white)
 const STREAM_ENGINE = [
   "WWWWWWWWWWWWWW....",
@@ -266,6 +347,7 @@ export default function ChristmasScene({ className }: { className?: string }) {
       treeBase = 0;
     let cabin = { x: 0, y: 0, w: 0, h: 0 };
     const smoke: { x: number; y: number; life: number }[] = [];
+    let friends: { kind: "snowman" | "penguins" | "bear" | "yeti"; x: number; y: number }[] = [];
     let trainIdx = 0;
     let trainStart: number | null = null;
     let signBulbs: { x: number; y: number; c: RGB; p: number }[] = [];
@@ -528,6 +610,30 @@ export default function ChristmasScene({ className }: { className?: string }) {
         }
       }
 
+      // a few winter friends in the open stretches of snow (sparse on purpose)
+      friends = [];
+      {
+        const base = H - 3;
+        const step = Math.max(18, Math.round(W / 9));
+        const kinds: ("snowman" | "penguins" | "bear" | "yeti")[] =
+          W < 160 ? ["snowman", "penguins"] : ["snowman", "penguins", "bear", "yeti"];
+        const widths = { snowman: 9, penguins: 12, bear: 14, yeti: 10 };
+        const heights = { snowman: SNOWMAN.length, penguins: PENGUIN_A.length, bear: BEAR_A.length, yeti: YETI_A.length };
+        // candidate slots sit in the gap right after a cane and its peppermint
+        const slots: number[] = [];
+        for (let x = Math.round(step / 2); x < W - 6; x += step) slots.push(x + 16);
+        const usable = slots.filter((sx) => Math.abs(sx + 6 - W / 2) > 16);
+        // spread the kinds across the usable slots, every other slot
+        let i = W < 160 ? 1 : 0;
+        for (const kind of kinds) {
+          const sx = usable[i];
+          if (sx === undefined) break;
+          if (sx + widths[kind] < W - 2 && sx + widths[kind] < (slots.find((v) => v > sx) ?? W) - 1)
+            friends.push({ kind, x: sx, y: base - heights[kind] });
+          i += 2;
+        }
+      }
+
       // stars
       stars = [];
       for (let k = 0; k < Math.round((W * H) / 180); k++) {
@@ -544,6 +650,7 @@ export default function ChristmasScene({ className }: { className?: string }) {
     function resize() {
       const rect = canvas!.getBoundingClientRect();
       dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (rect.width < 1 || rect.height < 1) return;
       CELL = rect.width < 640 ? 4 : 5;
       W = Math.ceil(rect.width / CELL);
       H = Math.ceil(rect.height / CELL);
@@ -598,6 +705,7 @@ export default function ChristmasScene({ className }: { className?: string }) {
     }
 
     function frame(now: number) {
+      if (W <= 0 || H <= 0) return;
       const t = now / 1000;
       wctx.drawImage(stat, 0, 0);
 
@@ -674,6 +782,17 @@ export default function ChristmasScene({ className }: { className?: string }) {
           px(wctx, p.x, p.y, C.smoke, p.life > 0.5 ? 2 : 1, p.life > 0.5 ? 2 : 1);
           wctx.globalAlpha = 1;
         }
+      }
+
+      // winter friends: penguins waddle, the bear plods, the yeti waves
+      const step2 = Math.floor(t * 3) % 2 === 0;
+      for (const f of friends) {
+        if (f.kind === "snowman") sprite(wctx, SNOWMAN, f.x, f.y, FRIEND_COLORS);
+        else if (f.kind === "penguins") {
+          sprite(wctx, step2 ? PENGUIN_A : PENGUIN_B, f.x, f.y, FRIEND_COLORS);
+          sprite(wctx, step2 ? PENGUIN_B : PENGUIN_A, f.x + 7, f.y + 1, FRIEND_COLORS);
+        } else if (f.kind === "bear") sprite(wctx, Math.floor(t * 2) % 2 === 0 ? BEAR_A : BEAR_B, f.x, f.y, FRIEND_COLORS);
+        else sprite(wctx, Math.floor(t * 1.5) % 2 === 0 ? YETI_A : YETI_B, f.x, f.y, FRIEND_COLORS);
       }
 
       // cabin window flicker
