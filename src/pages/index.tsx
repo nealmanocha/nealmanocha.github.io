@@ -26,6 +26,7 @@ import { CHRISTMAS } from "@/lib/theme";
 import ChristmasScene from "@/components/ChristmasScene";
 import Snowfall from "@/components/Snowfall";
 import PixelWoodFrame from "@/components/PixelWoodFrame";
+import HolidayFireworks from "@/components/HolidayFireworks";
 
 /* ---------------------------------------------------------------- */
 /*  Content. Edit text here.                                        */
@@ -439,7 +440,14 @@ export default function Home() {
   return (
     <Container>
       <div ref={refScrollContainer}>
-        {CHRISTMAS ? <Snowfall /> : <Gradient />}
+        {CHRISTMAS ? (
+          <>
+            <Snowfall />
+            <HolidayFireworks />
+          </>
+        ) : (
+          <Gradient />
+        )}
 
         {/* Hero */}
         <section
@@ -562,15 +570,42 @@ export default function Home() {
                     sizes="(min-width: 1280px) 400px, 340px"
                     className="object-cover"
                   />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background/90 to-transparent p-5 pt-16">
-                    <p className="text-sm font-medium">Atlanta, GA</p>
-                    <p className="text-xs text-muted-foreground">Open to relocation</p>
-                  </div>
                 </div>
               );
               return CHRISTMAS ? (
-                <div data-tilt className="drop-shadow-[6px_8px_0_rgba(5,8,32,0.6)]">
-                  <PixelWoodFrame>{photo}</PixelWoodFrame>
+                <div className="flex flex-col items-center">
+                  <div
+                    data-tilt
+                    role="button"
+                    tabIndex={0}
+                    aria-label="Set off holiday fireworks"
+                    title="Click me"
+                    onClick={(e) => {
+                      const r = e.currentTarget.getBoundingClientRect();
+                      window.dispatchEvent(
+                        new CustomEvent("holiday-burst", {
+                          detail: { x: r.left + r.width / 2, y: r.top + r.height / 2 },
+                        }),
+                      );
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        const r = e.currentTarget.getBoundingClientRect();
+                        window.dispatchEvent(
+                          new CustomEvent("holiday-burst", {
+                            detail: { x: r.left + r.width / 2, y: r.top + r.height / 2 },
+                          }),
+                        );
+                      }
+                    }}
+                    className="w-full cursor-pointer drop-shadow-[6px_8px_0_rgba(5,8,32,0.6)] outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                  >
+                    <PixelWoodFrame>{photo}</PixelWoodFrame>
+                  </div>
+                  <p className="pixel-mono pixel-sig mt-4 text-[0.7rem] font-semibold !text-[#f5c542]">
+                    Psst: click the photo
+                  </p>
                 </div>
               ) : (
                 photo

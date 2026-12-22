@@ -210,7 +210,20 @@ const YETI_B = [
   "..WW..WW..",
   ".FFF..FFF.",
 ];
+const GINGERBREAD = [
+  "..BBB..",
+  ".BKBKB.",
+  ".BWWWB.",
+  "BBBBBBB",
+  "WBBRBBW",
+  "..BQB..",
+  ".BBBBB.",
+  ".BB.BB.",
+  "WB...BW",
+];
 const FRIEND_COLORS: Record<string, RGB> = {
+  B: "#b8692a",
+  Q: "#22a650",
   W: "#ffffff",
   K: "#141414",
   O: "#f28c28",
@@ -793,6 +806,13 @@ export default function ChristmasScene({ className }: { className?: string }) {
           sprite(wctx, step2 ? PENGUIN_B : PENGUIN_A, f.x + 7, f.y + 1, FRIEND_COLORS);
         } else if (f.kind === "bear") sprite(wctx, Math.floor(t * 2) % 2 === 0 ? BEAR_A : BEAR_B, f.x, f.y, FRIEND_COLORS);
         else sprite(wctx, Math.floor(t * 1.5) % 2 === 0 ? YETI_A : YETI_B, f.x, f.y, FRIEND_COLORS);
+      }
+
+      // gingerbread man by the cabin, hopping now and then
+      {
+        const gx = cabin.x + cabin.w + 3;
+        const hop = Math.sin(t * 3.2) > 0.85 ? -2 : Math.sin(t * 3.2) > 0.6 ? -1 : 0;
+        sprite(wctx, GINGERBREAD, gx, groundY + 3 - GINGERBREAD.length + hop, FRIEND_COLORS);
       }
 
       // cabin window flicker
