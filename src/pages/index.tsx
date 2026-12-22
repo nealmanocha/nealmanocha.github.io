@@ -603,9 +603,6 @@ export default function Home() {
                   >
                     <PixelWoodFrame>{photo}</PixelWoodFrame>
                   </div>
-                  <p className="pixel-mono pixel-sig mt-4 text-[0.7rem] font-semibold !text-[#f5c542]">
-                    Psst: click the photo
-                  </p>
                 </div>
               ) : (
                 photo
