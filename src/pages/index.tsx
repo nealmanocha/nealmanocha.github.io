@@ -125,12 +125,12 @@ const projects = [
   },
   {
     title: "Family Reimbursement Tracker",
-    status: "In progress",
+    status: "Complete",
     description:
-      "My dad reimburses my sister and me for purchases we agree on, and tracking them over text was messy. This mobile web app installs on our iPhones: we submit purchases, he marks them paid or declined, and push notifications go both ways.",
+      "My dad reimburses my sister and me for purchases we agree on, and tracking them over text was messy. This app gives us one list: we log a purchase, he marks it paid or declined, and everyone sees what's still open. Snap a receipt and an LLM fills in the form.",
     highlight:
-      "Designed from scratch (user stories, data model, state machine, architecture) and built in layers. Next: AI that reads receipt photos and fills in the request, measured with a small evaluation set, plus plain-English questions about our spending.",
-    stack: ["Python", "FastAPI", "Supabase", "Postgres", "Web Push"],
+      "Designed from scratch (user stories, data model, state machine, API) and built in layers. Hand-checked 23 real receipts: 17 (74%) had every field right, so a person always confirms the form before anything is saved.",
+    stack: ["Python", "FastAPI", "Supabase", "Postgres", "React", "Gemini API"],
     href: "https://github.com/nealmanocha/reimbursement-tracker",
   },
 ];
