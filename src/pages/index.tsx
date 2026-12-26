@@ -114,7 +114,7 @@ const projects = [
     href: "https://github.com/nealmanocha/nba-win-probability",
   },
   {
-    title: "GT Lineup Lab",
+    title: "Georgia Tech Men's Basketball Lineup Lab",
     status: "Complete",
     description:
       "A basketball analytics platform built with the Georgia Tech Men's Basketball coaching staff through the Sports Performance Intelligence Platforms VIP. It turns play-by-play into possession-level five-man lineups, separates lineup fit from individual talent with a ridge-regression synergy rating, and tracks how transfers and freshmen adapt.",
