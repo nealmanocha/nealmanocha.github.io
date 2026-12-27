@@ -133,6 +133,16 @@ const projects = [
     stack: ["Python", "FastAPI", "Supabase", "Postgres", "React", "Gemini API"],
     href: "https://github.com/nealmanocha/reimbursement-tracker",
   },
+  {
+    title: "Sensor Data Pipeline",
+    status: "Complete",
+    description:
+      "An end-to-end streaming pipeline that runs entirely on a laptop. Simulated temperature sensors publish readings to Kafka, a stream processor validates them and flags anomalies, a sink batches them into Parquet files in an S3 data lake, and DuckDB queries the lake with SQL.",
+    highlight:
+      "Built for failure: bad messages go to a dead letter queue instead of crashing the processor, and Kafka offsets are committed only after S3 confirms the write, so a crash can duplicate a batch but not lose one.",
+    stack: ["Python", "Kafka", "Docker", "S3 (LocalStack)", "Parquet", "DuckDB"],
+    href: "https://github.com/nealmanocha/sensor-pipeline",
+  },
 ];
 
 const leadership = [
@@ -744,7 +754,7 @@ export default function Home() {
               </h2>
             </Reveal>
 
-            <div className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+            <div className="mt-14 grid gap-6 md:grid-cols-2">
               {projects.map((project, i) => (
                 <Reveal key={project.title} i={i} className="h-full">
                   <Link href={project.href} target="_blank" className="group block h-full">
