@@ -85,7 +85,7 @@ export default function Container(props: ContainerProps) {
   const { children, ...customMeta } = props;
   const router = useRouter();
   const meta = {
-    title: "Neal Manocha",
+    title: "Neal Manocha | Georgia Tech CS",
     description:
       "Neal Manocha: Georgia Tech CS, May 2027. Product, operations, and strategy. Internships at SpaceX, Tesla, Emory, and InComm.",
     image: `${SITE_URL}/assets/headshot.webp`,

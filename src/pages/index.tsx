@@ -235,7 +235,7 @@ const leadership = [
     title: "Lean Six Sigma Yellow Belt",
     org: "Certification",
     dates: "",
-    points: [],
+    points: ["Issued through Georgia Tech Scheller College of Business."],
   },
 ];
 
@@ -627,14 +627,14 @@ export default function Home() {
           <div className="my-24 flex max-w-6xl flex-col justify-start space-y-12">
             <Reveal>
               <SectionLabel>About</SectionLabel>
-              <h2 className="pt-4 text-3xl font-light leading-normal tracking-tighter text-foreground xl:text-[40px]">
+              <p className="max-w-3xl pt-4 text-lg leading-relaxed tracking-tight text-foreground/90 xl:text-xl">
                 I sit between computer science and industrial engineering. I&apos;m
                 technical enough to build the pipelines, models, and automations,
                 but what I enjoy most is the operations, process, product, and
                 strategy work around them. I like small teams and cross-functional problems,
                 especially in fintech and payments, hardware and manufacturing,
                 infrastructure, and AI.
-              </h2>
+              </p>
             </Reveal>
             <Reveal className="rounded-lg border bg-card/60 p-6 xl:p-8">
               <p className="text-sm font-medium uppercase tracking-[0.15em] text-primary">
