@@ -5,7 +5,7 @@ import { CHRISTMAS } from "@/lib/theme";
   Pixel holiday fireworks over the whole screen.
   Fire them with: window.dispatchEvent(new CustomEvent("holiday-burst", { detail: { x, y } }))
   A burst pops at (x, y), then rockets launch from the bottom of the screen and
-  explode into red, green, gold, white and blue sparks, some shaped like stars.
+  explode into red, green, gold, white and blue sparks, always as clean circles.
 */
 
 const COLORS = CHRISTMAS
@@ -57,10 +57,9 @@ export default function HolidayFireworks() {
     function explode(x: number, y: number, count: number, shape: number, base?: string) {
       for (let i = 0; i < count; i++) {
         const a = (i / count) * Math.PI * 2;
-        let speed = 2.6 + Math.random() * 4.2;
-        // shape 1: five-point star, shape 2: ring, else: chrysanthemum
-        if (shape === 1) speed = 2.8 + 3.2 * Math.abs(Math.cos((a * 5) / 2));
-        if (shape === 2) speed = 5.2;
+        // every burst is a circle: shape 2 is one ring, 1 is two rings, 0 is three
+        const rings = shape === 2 ? 1 : shape === 1 ? 2 : 3;
+        const speed = 5.4 * (1 - (i % rings) / (rings + 0.4));
         const c = base && Math.random() < 0.7 ? base : COLORS[Math.floor(Math.random() * COLORS.length)]!;
         sparks.push({
           x,
