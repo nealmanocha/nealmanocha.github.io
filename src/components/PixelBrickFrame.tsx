@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-// Pixel red-brick picture frame with gold trim, blossoms and a peach.
+// Pixel red-brick picture frame with gold trim and a peach.
 
 const CELL = 4; // css px per pixel
 const B = 8; // frame thickness in pixels
@@ -15,16 +15,12 @@ const PEACH = [
   ".OOORR.",
   "..ORR..",
 ];
-const BLOSSOM = [".PP.PP.", "PWWPWWP", "PWWYWWP", ".PYYYP.", "PWWYWWP", "PWWPWWP", ".PP.PP."];
 const COLORS: Record<string, string> = {
   O: "#ff9f5a",
   L: "#ffd3a0",
   R: "#e8604a",
   G: "#4f9a58",
   T: "#6b4226",
-  P: "#f7a8bd",
-  W: "#ffe6ec",
-  Y: "#ffd95a",
 };
 
 export default function PixelBrickFrame({ children }: { children: React.ReactNode }) {
@@ -81,8 +77,6 @@ export default function PixelBrickFrame({ children }: { children: React.ReactNod
             if (col) px(x + rx, y + ry, col);
           }),
         );
-      sprite(BLOSSOM, 0, 0);
-      sprite(BLOSSOM, 7, 1);
       sprite(PEACH, W - 9, H - 9);
     };
 
