@@ -100,6 +100,31 @@
     color-scheme: dark;
   }
 
+  /* Atlanta: dusk blue with skyline gold and brick */
+  html[data-palette="atlanta"] {
+    --background: 236 55% 10%;
+    --foreground: 36 100% 96%;
+    --card: 238 45% 15%;
+    --card-foreground: 36 100% 96%;
+    --popover: 238 45% 15%;
+    --popover-foreground: 36 100% 96%;
+    --primary: 36 100% 60%;
+    --primary-foreground: 236 55% 10%;
+    --secondary: 8 62% 48%;
+    --secondary-foreground: 235 30% 80%;
+    --muted: 238 38% 20%;
+    --muted-foreground: 232 32% 78%;
+    --accent: 238 38% 20%;
+    --accent-foreground: 36 100% 96%;
+    --border: 240 32% 28%;
+    --input: 240 32% 28%;
+    --ring: 36 100% 60%;
+    --glow-a: 36 100% 55%;
+    --glow-b: 340 60% 55%;
+    --grain-opacity: 0.04;
+    color-scheme: dark;
+  }
+
   html[data-palette="sand"] {
     --background: 37 44% 92%;
     --foreground: 25 29% 13%;
@@ -196,17 +221,17 @@
   }
 }
 
-/* Christmas pixel styling */
+/* Pixel styling shared by the Christmas and Atlanta themes */
 @layer base {
-  html[data-palette="christmas"] h1,
-  html[data-palette="christmas"] h2,
-  html[data-palette="christmas"] h3,
-  html[data-palette="christmas"] .clash-grotesk {
+  html[data-pixel] h1,
+  html[data-pixel] h2,
+  html[data-pixel] h3,
+  html[data-pixel] .clash-grotesk {
     font-family: "Silkscreen", monospace;
     letter-spacing: 0.01em;
     font-weight: 400;
   }
-  html[data-palette="christmas"] h1.text-gradient {
+  html[data-pixel] h1.text-gradient {
     background: none;
     color: hsl(var(--foreground));
     -webkit-text-fill-color: currentColor;
@@ -214,38 +239,38 @@
       4px 4px 0 hsl(var(--primary)),
       8px 8px 0 hsl(var(--secondary));
   }
-  html[data-palette="christmas"] .text-gradient {
+  html[data-pixel] .text-gradient {
     background: none;
     color: hsl(var(--primary));
     -webkit-text-fill-color: currentColor;
   }
-  html[data-palette="christmas"] .nav-link,
-  html[data-palette="christmas"] .pixel-mono {
+  html[data-pixel] .nav-link,
+  html[data-pixel] .pixel-mono {
     font-family: "JetBrains Mono", monospace;
     text-transform: uppercase;
     letter-spacing: 0.12em;
     font-size: 0.72rem;
   }
   /* square, pixel-style corners */
-  html[data-palette="christmas"] .rounded-lg,
-  html[data-palette="christmas"] .rounded-xl,
-  html[data-palette="christmas"] .rounded-2xl,
-  html[data-palette="christmas"] .rounded-3xl,
-  html[data-palette="christmas"] .rounded-md,
-  html[data-palette="christmas"] .rounded-full:not(.keep-round),
-  html[data-palette="christmas"] button {
+  html[data-pixel] .rounded-lg,
+  html[data-pixel] .rounded-xl,
+  html[data-pixel] .rounded-2xl,
+  html[data-pixel] .rounded-3xl,
+  html[data-pixel] .rounded-md,
+  html[data-pixel] .rounded-full:not(.keep-round),
+  html[data-pixel] button {
     border-radius: 0 !important;
   }
 }
 @layer base {
-  html[data-palette="christmas"] .nav-link {
+  html[data-pixel] .nav-link {
     text-shadow: 0 1px 0 #050820, 0 0 8px #050820;
   }
 }
 
-/* Christmas: brighter nav and hero signature for contrast over the scene */
+/* Pixel themes: brighter nav and hero signature for contrast over the scene */
 @layer base {
-  html[data-palette="christmas"] .nav-link {
+  html[data-pixel] .nav-link {
     color: hsl(var(--foreground));
     font-weight: 600;
     text-shadow:
@@ -253,11 +278,11 @@
       -1px -1px 0 #050820,
       0 0 10px #050820;
   }
-  html[data-palette="christmas"] .nav-link:hover,
-  html[data-palette="christmas"] .nav-active {
+  html[data-pixel] .nav-link:hover,
+  html[data-pixel] .nav-active {
     color: #f5c542 !important;
   }
-  html[data-palette="christmas"] .pixel-sig {
+  html[data-pixel] .pixel-sig {
     font-family: "JetBrains Mono", monospace;
     text-shadow:
       1px 1px 0 #050820,
@@ -265,21 +290,21 @@
   }
 }
 
-/* Christmas: stronger scroll arrow over the snow */
+/* Pixel themes: stronger scroll arrow over the snow */
 @layer base {
-  html[data-palette="christmas"] .scroll-cue {
+  html[data-pixel] .scroll-cue {
     border: 3px solid hsl(var(--foreground));
     color: hsl(var(--foreground));
     background: rgba(8, 12, 40, 0.75);
     box-shadow: 4px 4px 0 0 hsl(var(--primary));
   }
-  html[data-palette="christmas"] .scroll-cue:hover {
+  html[data-pixel] .scroll-cue:hover {
     border-color: #f5c542;
     color: #f5c542;
   }
 }
 @layer base {
-  html[data-palette="christmas"] .scroll-cue svg {
+  html[data-pixel] .scroll-cue svg {
     width: 3.25rem;
     height: 3.25rem;
   }
@@ -349,5 +374,54 @@
   html[data-palette="christmas"] .scroll-cue {
     border: 4px solid transparent;
     border-image: repeating-linear-gradient(135deg, #e0392f 0 6px, #fff8f0 6px 12px) 4;
+  }
+}
+
+/* Atlanta: highway and peach accents */
+@layer base {
+  /* section titles get a strip of road with a dashed center line */
+  html[data-palette="atlanta"] .section-title::after {
+    content: "";
+    display: block;
+    width: 128px;
+    height: 12px;
+    margin-top: 18px;
+    background:
+      repeating-linear-gradient(90deg, #ffc84a 0 14px, transparent 14px 24px) 4px 4px / 100% 4px no-repeat,
+      #34325a;
+    box-shadow: 4px 4px 0 0 rgba(5, 8, 32, 0.6);
+  }
+  html[data-palette="atlanta"] .candy-line {
+    width: 4px;
+    margin-left: -1.5px;
+    background: repeating-linear-gradient(180deg, #ffc84a 0 12px, #34325a 12px 20px);
+  }
+  /* timeline dots become peaches */
+  html[data-palette="atlanta"] .peppermint {
+    border-radius: 9999px !important;
+    border: 0;
+    background: radial-gradient(circle at 32% 32%, #ffd9a8 0 18%, #ff9f5a 19% 58%, #e8604a 59%);
+    box-shadow: 2px 2px 0 0 rgba(5, 8, 32, 0.7);
+  }
+  html[data-palette="atlanta"] .peppermint::after {
+    content: "";
+    position: absolute;
+    left: 52%;
+    top: -14%;
+    width: 42%;
+    height: 24%;
+    background: #5aa35a;
+  }
+  /* footer edge: head and tail lights */
+  html[data-palette="atlanta"] .candy-bar {
+    height: 8px;
+    opacity: 1;
+    background: repeating-linear-gradient(
+      90deg,
+      #ff5a45 0 28px,
+      #34325a 28px 44px,
+      #ffe9b8 44px 72px,
+      #34325a 72px 88px
+    );
   }
 }

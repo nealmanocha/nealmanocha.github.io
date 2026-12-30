@@ -1,9 +1,13 @@
 import { Html, Head, Main, NextScript } from "next/document";
-import { CHRISTMAS } from "@/lib/theme";
+import { PIXEL, THEME } from "@/lib/theme";
 
 export default function Document() {
   return (
-    <Html lang="en" data-palette={CHRISTMAS ? "christmas" : undefined}>
+    <Html
+      lang="en"
+      data-palette={THEME === "classic" ? undefined : THEME}
+      data-pixel={PIXEL ? "true" : undefined}
+    >
       <Head />
       <body>
         <Main />

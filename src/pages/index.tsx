@@ -22,7 +22,9 @@ import {
   type Variants,
 } from "framer-motion";
 import { EMAIL } from "@/components/Footer";
-import { CHRISTMAS } from "@/lib/theme";
+import { CHRISTMAS, PIXEL } from "@/lib/theme";
+import AtlantaScene from "@/components/AtlantaScene";
+import PixelBrickFrame from "@/components/PixelBrickFrame";
 import ChristmasScene from "@/components/ChristmasScene";
 import Snowfall from "@/components/Snowfall";
 import PixelWoodFrame from "@/components/PixelWoodFrame";
@@ -450,9 +452,9 @@ export default function Home() {
   return (
     <Container>
       <div ref={refScrollContainer}>
-        {CHRISTMAS ? (
+        {PIXEL ? (
           <>
-            <Snowfall />
+            {CHRISTMAS && <Snowfall />}
             <HolidayFireworks />
           </>
         ) : (
@@ -465,14 +467,18 @@ export default function Home() {
           data-scroll-section
           className={cn(
             "relative flex w-full",
-            CHRISTMAS
+            PIXEL
               ? "min-h-[100svh] items-start pb-8 pt-28 xl:min-h-screen xl:pt-32"
               : "items-center pb-8 pt-24 xl:min-h-screen xl:pt-28",
           )}
         >
-          {CHRISTMAS && (
+          {PIXEL && (
             <div className="pointer-events-none absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2">
-              <ChristmasScene className="h-full w-full" />
+              {CHRISTMAS ? (
+                <ChristmasScene className="h-full w-full" />
+              ) : (
+                <AtlantaScene className="h-full w-full" />
+              )}
               <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-b from-transparent to-background" />
             </div>
           )}
@@ -482,7 +488,7 @@ export default function Home() {
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
             className={cn(
               "flex w-full flex-col items-center gap-12 xl:flex-row xl:justify-between",
-              CHRISTMAS
+              PIXEL
                 ? "xl:items-start"
                 : "relative rounded-[2rem] border border-foreground/10 bg-card/30 p-6 pb-10 shadow-2xl shadow-black/30 backdrop-blur-xl sm:p-10 xl:p-14 xl:pb-20",
             )}
@@ -497,7 +503,7 @@ export default function Home() {
               variants={heroItem}
               className={cn(
                 "clash-grotesk text-gradient font-medium leading-[0.95] tracking-tight",
-                CHRISTMAS ? "text-5xl sm:text-6xl 2xl:text-7xl" : "text-6xl sm:text-7xl 2xl:text-9xl",
+                PIXEL ? "text-5xl sm:text-6xl 2xl:text-7xl" : "text-6xl sm:text-7xl 2xl:text-9xl",
               )}
             >
               Neal Manocha
@@ -513,7 +519,7 @@ export default function Home() {
               variants={heroItem}
               className={cn(
                 "flex items-center gap-3 text-xs uppercase tracking-[0.08em] sm:tracking-[0.18em]",
-                CHRISTMAS ? "pixel-sig font-semibold text-foreground" : "text-muted-foreground",
+                PIXEL ? "pixel-sig font-semibold text-foreground" : "text-muted-foreground",
               )}
             >
               <motion.span
@@ -563,14 +569,14 @@ export default function Home() {
             data-scroll-speed="-.01"
             className={cn(
               "w-full",
-              CHRISTMAS ? "hidden max-w-[300px] xl:block" : "max-w-[340px] xl:max-w-[380px]",
+              PIXEL ? "hidden max-w-[300px] xl:block" : "max-w-[340px] xl:max-w-[380px]",
             )}
           >
             {(() => {
               const photo = (
                 <div
-                  data-tilt={CHRISTMAS ? undefined : true}
-                  className={cn(styles.photo, CHRISTMAS && "!rounded-none !border-0")}
+                  data-tilt={PIXEL ? undefined : true}
+                  className={cn(styles.photo, PIXEL && "!rounded-none !border-0")}
                 >
                   <Image
                     src="/assets/headshot.webp"
@@ -582,13 +588,13 @@ export default function Home() {
                   />
                 </div>
               );
-              return CHRISTMAS ? (
+              return PIXEL ? (
                 <div className="flex flex-col items-center">
                   <div
                     data-tilt
                     role="button"
                     tabIndex={0}
-                    aria-label="Set off holiday fireworks"
+                    aria-label="Set off fireworks"
                     title="Click me"
                     onClick={(e) => {
                       const r = e.currentTarget.getBoundingClientRect();
@@ -611,7 +617,11 @@ export default function Home() {
                     }}
                     className="w-full cursor-pointer drop-shadow-[6px_8px_0_rgba(5,8,32,0.6)] outline-none focus-visible:ring-2 focus-visible:ring-secondary"
                   >
-                    <PixelWoodFrame>{photo}</PixelWoodFrame>
+                    {CHRISTMAS ? (
+                      <PixelWoodFrame>{photo}</PixelWoodFrame>
+                    ) : (
+                      <PixelBrickFrame>{photo}</PixelBrickFrame>
+                    )}
                   </div>
                 </div>
               ) : (

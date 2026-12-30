@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { CHRISTMAS } from "@/lib/theme";
 
 /*
   Pixel holiday fireworks over the whole screen.
@@ -7,7 +8,9 @@ import { useEffect, useRef } from "react";
   explode into red, green, gold, white and blue sparks, some shaped like stars.
 */
 
-const COLORS = ["#e0392f", "#22a650", "#f5c542", "#ffffff", "#5aa9ff", "#ff8ad8"];
+const COLORS = CHRISTMAS
+  ? ["#e0392f", "#22a650", "#f5c542", "#ffffff", "#5aa9ff", "#ff8ad8"]
+  : ["#ffb52e", "#ff7a3d", "#ffd3a0", "#ffffff", "#7fc4ff", "#ff5a6e"];
 const P = 5; // pixel size in css px
 
 type Spark = {
