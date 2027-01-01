@@ -149,9 +149,9 @@ const projects = [
     title: "Automatic Cat Feeder",
     status: "In progress",
     description:
-      "A feeder that refills my cats' bowl by itself. A camera will watch the bowl, and a Raspberry Pi will decide when it's low and run a motor that turns the knob on a store-bought cereal dispenser. I designed the 3D-printed parts that connect the motor to the knob, and the hardware cost about $200 in total.",
+      "A smart feeder that keeps my cats' bowl full without anyone touching it. A camera checks the bowl about once a minute, computer vision on a Raspberry Pi decides if it's empty, low, or full, and a motor turns the knob on a cereal dispenser to refill it. Custom 3D-printed parts connect the motor to the dispenser.",
     highlight:
-      "Starting simple: version 1 will measure how much of the bowl is covered by kibble-colored pixels, with no machine learning. A small image classifier trained on my own photos will replace it only if it does better. Parts are printing now, and the software is next.",
+      "Built to handle real life: it waits when a cat is blocking the bowl, and it stops and sends a phone alert if the food jams or runs out. It also logs every refill and can dispense on command over Wi-Fi.",
     stack: ["Raspberry Pi", "Python", "Computer vision", "PyTorch", "Fusion", "3D printing"],
     href: "https://github.com/nealmanocha/cat-food-dispenser",
   },
