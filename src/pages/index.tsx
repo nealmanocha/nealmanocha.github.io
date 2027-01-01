@@ -145,6 +145,16 @@ const projects = [
     stack: ["Python", "Kafka", "Docker", "S3 (LocalStack)", "Parquet", "DuckDB"],
     href: "https://github.com/nealmanocha/sensor-pipeline",
   },
+  {
+    title: "Automatic Cat Feeder",
+    status: "In progress",
+    description:
+      "A feeder that refills my cats' bowl by itself. A camera will watch the bowl, and a Raspberry Pi will decide when it's low and run a motor that turns the knob on a store-bought cereal dispenser. I designed the 3D-printed parts that connect the motor to the knob, and the hardware cost about $200 in total.",
+    highlight:
+      "Starting simple: version 1 will measure how much of the bowl is covered by kibble-colored pixels, with no machine learning. A small image classifier trained on my own photos will replace it only if it does better. Parts are printing now, and the software is next.",
+    stack: ["Raspberry Pi", "Python", "Computer vision", "PyTorch", "Fusion", "3D printing"],
+    href: "https://github.com/nealmanocha/cat-food-dispenser",
+  },
 ];
 
 const leadership = [
@@ -766,7 +776,15 @@ export default function Home() {
 
             <div className="mt-14 grid gap-6 md:grid-cols-2">
               {projects.map((project, i) => (
-                <Reveal key={project.title} i={i} className="h-full">
+                <Reveal
+                  key={project.title}
+                  i={i}
+                  // an odd card out fills the last row
+                  className={cn(
+                    "h-full",
+                    i === projects.length - 1 && i % 2 === 0 && "md:col-span-2",
+                  )}
+                >
                   <Link href={project.href} target="_blank" className="group block h-full">
                     <div
                       data-tilt
