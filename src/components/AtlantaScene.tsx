@@ -224,6 +224,62 @@ export default function AtlantaScene({ className }: { className?: string }) {
       px(s, cx, ty - 8 - roofH - 4, "#ffd95a", 1, 4);
     }
 
+    // Mercedes-Benz Stadium: folded metal panels leaning outward around a tall
+    // window wall, with the pinwheel roof showing as shallow petals on top
+    function stadium(cx: number, ground: number, k: number) {
+      type P = [number, number];
+      const poly = (pts: P[], col: (x: number, y: number) => RGB | null) => {
+        const p = pts.map(([x, y]) => [x * k, y * k] as P);
+        const xs = p.map((q) => q[0]);
+        const ys = p.map((q) => q[1]);
+        for (let y = Math.floor(Math.min(...ys)); y <= Math.ceil(Math.max(...ys)); y++)
+          for (let x = Math.floor(Math.min(...xs)); x <= Math.ceil(Math.max(...xs)); x++) {
+            let inside = false;
+            for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
+              const [xi, yi] = p[i]!;
+              const [xj, yj] = p[j]!;
+              const sy = y + 0.01;
+              if (yi > sy !== yj > sy && x < ((xj - xi) * (sy - yi)) / (yj - yi) + xi) inside = !inside;
+            }
+            const c = inside ? col(x, y) : null;
+            if (c) px(s, cx + x, ground - 1 - y, c);
+          }
+      };
+      const line = (a: P, b: P, col: RGB) => {
+        const n = Math.ceil(Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1])) * k);
+        for (let i = 0; i <= n; i++)
+          px(s, cx + Math.round((a[0] + ((b[0] - a[0]) * i) / n) * k), ground - 1 - Math.round((a[1] + ((b[1] - a[1]) * i) / n) * k), col);
+      };
+      const metal = (a: RGB, b: RGB) => (x: number, y: number) => ((x + y) % 4 === 0 ? b : a);
+
+      // roof petals behind the walls
+      poly([[-25, 20], [-12, 31], [12, 31], [25, 20]], () => "#4f588f");
+      poly([[-25, 20], [-12, 31], [-5, 31], [-15, 20]], () => "#98a3d4");
+      poly([[-7, 20], [-3, 31], [4, 31], [5, 20]], () => "#7c87bd");
+      poly([[13, 20], [6, 31], [12, 31], [25, 20]], () => "#636da3");
+      line([-12, 31], [12, 31], "#eef2ff");
+
+      // lit concourse at street level
+      poly([[-23, 0], [-23, 6], [23, 6], [23, 0]], (x, y) => (y >= 5 * k ? "#2a2d5c" : x % 3 === 0 ? "#3a3566" : y % 3 === 2 ? "#ffb347" : "#ffe2a0"));
+
+      // folded wall panels, light from the left
+      poly([[-22, 5], [-30, 19], [-20, 26], [-16, 5]], metal("#8591c6", "#717db2"));
+      poly([[-16, 5], [-20, 26], [-7, 20], [-9, 5]], metal("#e6ebff", "#cdd5f2"));
+      poly([[9, 5], [7, 20], [20, 27], [16, 5]], metal("#aab5e0", "#949fcf"));
+      poly([[16, 5], [20, 27], [30, 18], [22, 5]], metal("#5c6697", "#4c5587"));
+
+      // the window wall facing downtown
+      poly([[-9, 5], [-7, 20], [7, 20], [9, 5]], (x, y) => (x % 4 === 0 || y % 5 === 0 ? "#3b6ea8" : rnd() < 0.3 ? "#fff3cf" : "#8fdcff"));
+
+      // red light along the folds
+      const red = "#ff4a3d";
+      line([-30, 19], [-20, 26], red);
+      line([-20, 26], [-7, 20], red);
+      line([-7, 20], [7, 20], red);
+      line([7, 20], [20, 27], red);
+      line([20, 27], [30, 18], red);
+    }
+
     function tree(cx: number, ground: number, r: number, blossom: boolean) {
       const cols = blossom ? ["#ffd9e2", "#f7a8bd", "#d97f9f"] : ["#4f9a58", "#2f7443", "#1d4f34"];
       px(s, cx, ground - r, "#4b2f25", 1, r + 1);
@@ -334,24 +390,13 @@ export default function AtlantaScene({ className }: { className?: string }) {
         beacons.push({ x: cx, y: top - 3, p: 4 });
       }
       if (wide) {
-        // twin-topped tower, stair-stepped pink granite tower, low blocks under the photo
-        const bx = X(0.785);
-        const bt = base - Math.round(maxH * 0.34);
-        tower(bx, 17, bt, { ...stone, rate: 0.5 });
-        for (const o of [-5, 5]) {
-          px(s, bx + o - 2, bt - 4, "#ffe2a0", 5, 4);
-          px(s, bx + o - 1, bt - 6, "#fff3cf", 3, 2);
-        }
-        const gx = X(0.85);
-        for (let i = 0; i < 5; i++)
-          tower(gx - 6 + i * 3, 4, base - Math.round(maxH * (0.31 - i * 0.045)), { ...pink, rate: 0.35 });
         tower(X(0.985), 14, base - Math.round(maxH * 0.26), { ...glass, rate: 0.4 });
       }
 
       pencil(X(wide ? 0.565 : 0.58), wide ? 21 : 15);
 
       // Ferris wheel
-      wheel = wide ? { x: X(0.915), y: base - 13, r: 11 } : { x: 0, y: 0, r: 0 };
+      wheel = wide ? { x: X(0.93), y: base - 13, r: 11 } : { x: 0, y: 0, r: 0 };
 
       // low street-level row so the towers don't end at a bare line
       for (let x = 0; x < W; ) {
@@ -362,6 +407,8 @@ export default function AtlantaScene({ className }: { className?: string }) {
           for (let i = x + 1; i < x + ww - 1; i += 2) if (rnd() < 0.55) px(s, i, y, warm[Math.floor(rnd() * 3)]!);
         x += ww;
       }
+
+      stadium(wide ? X(0.788) : X(0.86), base, wide ? 1 : 0.52);
 
       // grass bank, then the campus hill on the left
       for (let y = base; y < H; y++)
